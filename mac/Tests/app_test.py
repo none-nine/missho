@@ -23,6 +23,8 @@ MAC = pathlib.Path(__file__).parents[1]
 PORT = int(os.environ.get("MISSHO_TRIAL_PORT", 8767))
 APP = MAC / ".build/trial/MisshoM.app/Contents/MacOS/MisshoM"
 
+JAPANESE = re.compile(r"[ぁ-んァ-ヶ一-龠]")
+
 
 class TestTexts(unittest.TestCase):
     def test_every_text_exists_and_is_used(self):
@@ -33,6 +35,34 @@ class TestTexts(unittest.TestCase):
             keys = re.findall(r'^"([^"]+)" = ', file.read_text(), re.M)
             self.assertEqual(len(keys), len(set(keys)))
             self.assertEqual(set(keys), used)
+
+    def test_languages_match(self):
+        """日本語と英語で、同じ文に同じ種類の値が入る。英語に日本語が残っていない"""
+        def values(text):
+            return sorted(re.sub(r"\d\$", "", found) for found in re.findall(r"%(?:\d\$)?0?\d?[d@]", text))
+        for name in ("Localizable", "InfoPlist"):
+            ja, en = (dict(re.findall(r'^"([^"]+)" = "((?:[^"\\]|\\.)*)";', (MAC / f"Resources/{x}.lproj/{name}.strings").read_text(), re.M))
+                      for x in ("ja", "en"))
+            self.assertEqual(set(ja), set(en))
+            for key, text in en.items():
+                self.assertEqual(values(ja[key]), values(text), key)
+                self.assertIsNone(JAPANESE.search(text), key)
+
+    def test_log_is_translated(self):
+        """記録に書く文に、全部英語がある。詳しい記録だけに出る理由（inner）は、日本語のまま"""
+        inner = {"相手が切った", "生存確認が来ない", "登録が済んだ", "スマホの登録を解除", "スマホを登録し直した", "新しい接続に入れ替え",
+                 "コピーの返事がない", "Macが眠る", "ネットワークの登録を解除", "渡し済み", "コピーの時刻がわからない", "渡さないと決めたもの",
+                 "このスマホから届いたもの", "落ち着くのを待つ", "生存時間切れ", "自動送信がオフ"}
+        found = set()
+        for file in (*(MAC / "Sources/MisshoCore").glob("*.swift"), MAC / "Sources/MisshoApp/Engine.swift"):
+            for line in file.read_text().splitlines():
+                line = re.sub(r"(^|\s)//.*", "", line)
+                found |= {text for text in re.findall(r'"([^"]*)"', line) if JAPANESE.search(text)}
+        words = dict(re.findall(r'^"([^"]+)" = "([^"]*)";', (MAC / "Resources/en.lproj/Log.strings").read_text(), re.M))
+        self.assertEqual(found - inner, set(words))
+        for text, english in words.items():
+            self.assertEqual(re.findall(r"%[d@]", text), re.findall(r"%[d@]", english))
+            self.assertIsNone(JAPANESE.search(english))
 
     def test_no_text_in_code(self):
         """画面に出る文を、コードに直接書いていない（記録と、試し用のものは除く）"""
@@ -47,6 +77,7 @@ class TestTexts(unittest.TestCase):
 
 class TestApp(unittest.TestCase):
     phones = True
+    language = "ja"  # この Mac の言語の設定に左右されないように
     start = {}  # 起動するときに足す環境変数
     certificate = None  # 始めから置いておく証明書
     networks = {"home": "", "office": "職場"}
@@ -61,7 +92,7 @@ class TestApp(unittest.TestCase):
             link_test.write_phones(self.folder)
         if self.certificate:
             (self.folder / "certificate.pem").write_text(self.certificate)
-        self.app = subprocess.Popen([APP], stdin=subprocess.PIPE, stdout=subprocess.PIPE, text=True,
+        self.app = subprocess.Popen([APP, "-AppleLanguages", f"({self.language})"], stdin=subprocess.PIPE, stdout=subprocess.PIPE, text=True,
                                     env={**os.environ, "MISSHO_TRIAL_FOLDER": str(self.folder), "MISSHO_TRIAL_REGISTRATION": "4",
                                          "MISSHO_TRIAL_PORT": str(PORT), **self.start})
         self.addCleanup(self.finish)
@@ -649,7 +680,6 @@ for phones in (True, False):
 del made, TestPatterns
 
 
-
 class TestProtection(TestApp):
     """重要な編集の前の本人確認"""
     def confirmed(self):
@@ -865,6 +895,32 @@ class TestWelcomeRegistered(TestWelcome):
         time.sleep(0.5)
         self.ask("menu")
         self.assertNotIn("スマホを登録しますか", "".join(self.windows()))
+
+
+class TestEnglish(TestApp):
+    """英語の Mac。画面にも記録にも、日本語が出ない"""
+    language = "en"
+
+    def test_english(self):
+        self.tell("window Missho:M Settings")
+        self.wait_for("menu", "Status: Ready (waiting for your phone)")
+        phone = self.phone()
+        send(phone, REQUEST)
+        self.wait_for("menu", "Status: Connected to your phone")
+        self.tell("click Settings…")
+        settings = self.wait_for("settings", "Paired phones: 4")
+        self.assertTrue(any("1000K English letters, or 333K Japanese" in line for line in settings), settings)
+        for line in self.ask("menu") + settings:
+            self.assertIsNone(JAPANESE.search(line.partition(": ")[2] or ""), line)
+        log = (self.folder / "log").read_text()
+        for text in ("Ready for connections", "Connected to a trusted network", "Phone connected"):
+            self.assertIn(text, log)
+        self.assertIsNone(JAPANESE.search(log), log)
+
+
+class TestOtherLanguage(TestEnglish):
+    """訳のない言語の Mac は、英語になる"""
+    language = "fr"
 
 
 del TestApp  # 共通の部分だけなので、試験としては数えない

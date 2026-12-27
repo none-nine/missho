@@ -95,6 +95,6 @@ final class Beacon {
     private func note(_ code: Int32) {
         guard failed != code else { return }
         failed = code
-        log("Macの名前を公開できません(スマホは今のIPでつながります): \(code)")
+        log(said("Macの名前を公開できません(スマホは今のIPでつながります): %d", Int(code)))
     }
 }

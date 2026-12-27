@@ -29,10 +29,10 @@ public final class HomeNetwork {
 
         var message: String {
             switch self {
-            case .home: return "信頼するネットワークに接続中です"
-            case .away: return "信頼するネットワークの外です(受け付けません)"
-            case .unknown: return "ネットワークを確認できません(受け付けません)"
-            case .noHome: return "ネットワークが登録されていません(受け付けません)"
+            case .home: return said("信頼するネットワークに接続中です")
+            case .away: return said("信頼するネットワークの外です(受け付けません)")
+            case .unknown: return said("ネットワークを確認できません(受け付けません)")
+            case .noHome: return said("ネットワークが登録されていません(受け付けません)")
             }
         }
     }
@@ -48,7 +48,7 @@ public final class HomeNetwork {
     init(probe: NetworkProbe, file: StoredFile, old: URL? = nil, keep: Double = 10, log: (String) -> Void = { _ in },
          now: @escaping () -> Double = monotonicSeconds) {
         (self.probe, self.keep, self.now) = (probe, keep, now)
-        list = SavedList(file: file, onBroken: { log("信頼するネットワークの記録を読めません。登録をやり直してください") })
+        list = SavedList(file: file, onBroken: { log(said("信頼するネットワークの記録を読めません。登録をやり直してください")) })
         if list.isNew, let old, let router = (try? String(contentsOf: old, encoding: .utf8))?
             .trimmingCharacters(in: .whitespacesAndNewlines), !router.isEmpty {
             try? list.save([TrustedNetwork(router: router, name: "", added: Date())])
@@ -113,16 +113,16 @@ public final class HomeNetwork {
     private func judge(_ entry: LinkServer.Entry) -> LinkServer.Admission {
         let (client, local) = (entry.client.number, entry.local.number)
         guard let found = interfaces.first(where: { $0.interface.address == local && $0.interface.contains(client) }) else {
-            return .refuse(kind: "network", reason: "信頼するネットワークの外からなので拒否しました: \(entry.client)")
+            return .refuse(kind: "network", reason: said("信頼するネットワークの外からなので拒否しました: %@", "\(entry.client)"))
         }
         if list.items.isEmpty {
-            return .refuse(kind: "home", reason: "ネットワークが登録されていないので拒否しました")
+            return .refuse(kind: "home", reason: said("ネットワークが登録されていないので拒否しました"))
         }
         guard let router = found.router else {
-            return .refuse(kind: "gateway", reason: "ルーターを確認できないので拒否しました: \(entry.client)")
+            return .refuse(kind: "gateway", reason: said("ルーターを確認できないので拒否しました: %@", "\(entry.client)"))
         }
         guard isHome(router) else {
-            return .refuse(kind: "network", reason: "信頼するネットワークの外なので拒否しました: \(entry.client)")
+            return .refuse(kind: "network", reason: said("信頼するネットワークの外なので拒否しました: %@", "\(entry.client)"))
         }
         return .allow
     }

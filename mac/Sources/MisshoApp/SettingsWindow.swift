@@ -84,11 +84,12 @@ final class SettingsWindow: Panel {
 
     /// 送れる量を文字数の目安にする。日本語は1文字がおよそ3バイト、英数字は1バイト
     private func sizeInLetters(kilobytes: Int) -> String {
-        func tenThousands(_ letters: Int) -> String {
-            let value = Double(letters) / 10_000
+        let unit = Double(text("settings.size.step"))! // 日本語は「万」、英語は thousand で数える
+        func rounded(_ letters: Int) -> String {
+            let value = Double(letters) / unit
             return value >= 10 || value == value.rounded() ? String(Int(value)) : String(format: "%.1f", value)
         }
-        return text("settings.size.about", tenThousands(kilobytes * 1000 / 3), tenThousands(kilobytes * 1000))
+        return text("settings.size.about", rounded(kilobytes * 1000 / 3), rounded(kilobytes * 1000))
     }
 
     private func networkPart() -> NSView {

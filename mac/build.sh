@@ -9,7 +9,7 @@
 set -euo pipefail
 cd "$(dirname "$0")"
 
-VERSION="0.9"
+VERSION="0.9.1"
 KIND=release; APP=.build/MisshoM.app; ID=io.github.none-nine.missho # 公開したら変えない
 if [ "${1:-}" = "trial" ]; then KIND=debug; APP=.build/trial/MisshoM.app; ID=local.missho.trial; fi
 UNIVERSAL=; case "${1:-}" in universal|dmg) UNIVERSAL=1; APP=.build/universal/MisshoM.app ;; esac
@@ -42,11 +42,11 @@ cat > "$BUNDLE/Info.plist" <<EOF
   <key>CFBundlePackageType</key><string>APPL</string>
   <key>CFBundleShortVersionString</key><string>$VERSION</string>
   <key>CFBundleVersion</key><string>$VERSION</string>
-  <key>CFBundleDevelopmentRegion</key><string>ja</string>
+  <key>CFBundleDevelopmentRegion</key><string>en</string>
   <key>LSMinimumSystemVersion</key><string>13.0</string>
   <key>LSUIElement</key><true/>
   <key>LSMultipleInstancesProhibited</key><true/>
-  <key>NSLocalNetworkUsageDescription</key><string>同じWi-Fiのスマホが、このMacを見つけられるようにします。</string>
+  <key>NSLocalNetworkUsageDescription</key><string>This lets phones on the same network find this Mac.</string>
   <key>NSBonjourServices</key><array><string>_missho._tcp</string></array>
 </dict>
 </plist>

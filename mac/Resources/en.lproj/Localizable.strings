@@ -1,0 +1,181 @@
+/* 英語の画面の文。日本語以外の Mac は、これになる。文を足したら、ja.lproj にも足す */
+
+/* メニュー */
+"state.connected" = "Status: Connected to your phone";
+"state.connected.many" = "Status: Connected to %d phones";
+"state.waiting" = "Status: Ready (waiting for your phone)";
+"state.away" = "Status: Connected to a network you haven't trusted";
+"state.unknown" = "Status: Can't identify the network";
+"state.noHome" = "Status: No trusted network yet";
+"state.stopped" = "Status: Stopped";
+"state.starting" = "Status: Starting up…";
+"state.failed" = "Status: Can't start receiving (trying every 10 seconds)";
+"state.portInUse" = "Status: Port %d is in use by another app";
+"state.badCertificate" = "Status: The certificate file is damaged";
+"state.unregistered" = "Status: No phone paired";
+"state.denied" = "Status: Not allowed to read the clipboard";
+/* macOS の「プライバシーとセキュリティ」→「ほかのアプリからペースト」が開く */
+"menu.openPrivacy" = "Allow in System Settings…";
+"menu.remake" = "Recreate Certificate…";
+"menu.debug" = "⚠️ Debugging (the beginning of copied text is logged)";
+"menu.lastReceived" = "Last received: %@";
+"menu.lastSent" = "Last sent: %@";
+"menu.none" = "None";
+"menu.last" = "%@ (%d chars)";
+"menu.send" = "Send to Phone";
+"menu.autosend" = "Send Automatically";
+"menu.stop" = "Stop";
+"menu.start" = "Start";
+"menu.settings" = "Settings…";
+"menu.quit" = "Quit Missho:M";
+
+/* 「送る」がうまくいかなかったとき */
+"send.failed" = "Couldn't Send";
+"send.concealed" = "The copied item is marked as private, such as a password.";
+"send.unreadable" = "The clipboard can't be read.";
+"send.empty" = "There is no text on the clipboard.";
+"send.tooLarge" = "The text is over the maximum size (%d bytes).";
+"send.noPhone" = "Not Connected to a Phone";
+"send.noPhone.detail" = "The text will be delivered if your phone connects before the time limit.";
+"send.phoneIsNewer" = "The phone has a newer copy, so it was not replaced.";
+"send.phoneFailed" = "The phone couldn't write to its clipboard.";
+"send.noAnswer" = "The phone isn't responding.";
+
+/* 証明書のファイルが壊れたとき */
+"remake.title" = "Recreate the certificate?";
+"remake.detail" = "Your phone uses the certificate to recognize this Mac.\nAfter recreating it, scan the QR code again on every paired phone.";
+"remake.yes" = "Recreate";
+"remake.failed" = "Couldn't Recreate the Certificate";
+
+/* 設定 */
+"settings.title" = "Missho:M Settings";
+"settings.all" = "Open All Settings";
+"settings.log" = "Open Log";
+"settings.about" = "About Missho:M";
+"settings.remove" = "Unpair";
+"settings.range" = "⚠️ Enter a number from %d to %d";
+
+/* 設定: スマホ */
+"settings.phone.add" = "Pair Phone";
+"settings.phone.trustAndAdd" = "Trust Network and Pair Phone";
+"settings.phone.noNetwork" = "No trusted network yet";
+"settings.phone.untrusted" = "Connected to a network you haven't trusted";
+"settings.phone.offline" = "Can't identify the network";
+"settings.phone.failed" = "Can't start receiving (trying every 10 seconds)";
+"settings.phone.portInUse" = "Port %d is in use by another app";
+"settings.phone.badCertificate" = "The certificate file is damaged";
+"settings.phone.stopped" = "Receiving is stopped";
+"settings.phone.count" = "Paired phones: %d";
+"settings.phone.list" = "View List…";
+
+/* 設定: 一般 */
+"settings.general" = "General";
+"settings.login" = "Startup";
+"settings.login.check" = "Launch at Login";
+"settings.login.approval" = "Allow it in System Settings to launch from your next login";
+"settings.login.open" = "Open System Settings";
+"settings.login.failed" = "Couldn't Change \"Launch at Login\"";
+"settings.copy" = "Copying";
+"settings.lifetime" = "Time limit";
+"settings.lifetime.unit" = "minutes (1–1440, 0 for no limit)";
+"settings.lifetime.detail" = "Text copied longer ago than this is not sent";
+"settings.protect" = "Protection";
+"settings.protect.check" = "Protect Important Changes";
+"settings.protect.detail" = "Asks for Touch ID or your password before changing\npairings or the port number";
+"settings.protect.failed" = "Couldn't Confirm It's You";
+"settings.protect.unsaved" = "Couldn't Change \"Protect Important Changes\"";
+/* 本人確認の窓に出る操作の名前。前に "Missho:M" is trying to が付くので、小文字の動詞で始める */
+"settings.protect.phone" = "pair a phone";
+"settings.protect.phone.remove" = "unpair a phone";
+"settings.protect.network" = "add a trusted network";
+"settings.protect.network.remove" = "remove a trusted network";
+"settings.protect.port" = "change the port number";
+"settings.protect.certificate" = "recreate the certificate";
+"settings.protect.off" = "turn off \"Protect Important Changes\"";
+"settings.size" = "Maximum size";
+"settings.size.unit" = "KB (100–1000 KB)";
+"settings.size.step" = "1000"; /* 目安を数える単位。画面には出ない */
+"settings.size.about" = "About %2$@K English letters, or %1$@K Japanese characters";
+
+/* 設定: ネットワーク */
+"settings.network" = "Network";
+"settings.network.state" = "Status";
+"settings.network.home" = "Connected to a trusted network";
+"settings.network.away" = "Connected to a network you haven't trusted";
+"settings.network.unknown" = "Can't identify the network";
+"settings.network.none" = "Not receiving";
+"settings.network.stopped" = "Not receiving";
+"settings.network.add" = "Add Current Network";
+"settings.network.list" = "View List…";
+"settings.port" = "Port number";
+"settings.port.unit" = "(1024–65535)";
+"settings.port.warning" = "If your phone can't connect after a change, pair it again";
+"settings.port.reset" = "Reset to Default (%@)";
+
+/* ログ */
+"log.title" = "Log";
+"log.empty" = "Nothing logged yet";
+"log.export" = "Export…";
+"log.export.failed" = "Couldn't Export the Log";
+
+/* 登録済みのスマホの一覧 */
+"phones.title" = "Paired Phones";
+"phones.empty" = "⚠️ No phone paired";
+"phones.remove" = "Unpair \"%@\"?";
+"phones.remove.detail" = "You can't share copied text with this phone until you pair it again.";
+"list.added" = "Added: %@";
+/* 読み上げだけで使う。「Pixel 8a, Unpair」のように、何のボタンかを先に伝える */
+"list.speech" = "%@, %@";
+
+/* 登録の解除（スマホとネットワークで共通） */
+"remove.yes" = "Remove";
+"remove.failed" = "Couldn't Remove";
+
+/* 初めて動かしたときの案内 */
+"welcome.title" = "Pair a phone now?";
+"welcome.detail.trust" = "The current network (%@) will be added to your trusted networks, and you can then pair your phone.\nIf you are away from home, such as in a café, choose \"Later\".\n\nYou can also do this from Settings.";
+"welcome.detail" = "You will be able to share copied text with your phone.\n\nYou can also do this from Settings.";
+"welcome.yes" = "Pair";
+"welcome.no" = "Later";
+
+/* スマホを登録する窓 */
+"register.title" = "Pair Phone";
+"register.guide" = "Connect your phone to the same network as this Mac,\nthen scan this with Missho:A or your phone's camera.";
+"register.left" = "%d:%02d left";
+"register.done" = "Paired with \"%@\"";
+"register.expired" = "This QR code can no longer be used";
+"register.full" = "No More Phones Can Be Paired";
+"register.full.detail" = "Unpair a phone you no longer use.";
+"register.again" = "Show New QR Code";
+
+/* このアプリについて */
+"about.title" = "About Missho:M";
+"about.version" = "Version";
+"about.model" = "Model";
+"about.system" = "macOS";
+"about.copy" = "Copy All";
+
+/* 信頼するネットワークの一覧 */
+"network.title" = "Trusted Networks";
+"network.name" = "Network %d";
+"network.here" = "Connected";
+"network.wifi" = "Wi-Fi, %@";
+"network.wired" = "Wired, %@";
+"network.empty" = "⚠️ No trusted network yet\nYou can't share copied text until you add one";
+
+/* ネットワークの登録と解除 */
+"network.add" = "Trust this network?";
+"network.add.detail" = "Phones will be allowed to connect on the current network (%@).\nDon't add networks away from home, such as in a café.";
+"network.add.hint" = "Name, such as Home (optional)";
+"network.add.yes" = "Trust";
+"network.add.done" = "Added to Trusted Networks";
+"network.add.failed" = "Couldn't Add the Network";
+"network.noRouter" = "The network can't be identified, or it changed in the meantime. Please try again.";
+"network.full.detail" = "Remove a network you no longer use.";
+"network.cannotSave" = "The file couldn't be saved.";
+"network.remove" = "Remove \"%@\"?";
+"network.remove.detail" = "You can't share copied text with your phone on this network until you add it again.";
+
+"button.ok" = "OK";
+"button.close" = "Close";
+"button.cancel" = "Cancel";

@@ -138,7 +138,7 @@ public final class LinkServer {
         queue.asyncAfter(deadline: .now() + lifetime) { [weak self] in
             guard let self, self.ticket?.secret == new.secret else { return } // もう使われたか、やめた
             self.ticket = nil
-            self.log("スマホの登録を時間切れで終えました")
+            self.log(said("スマホの登録を時間切れで終えました"))
             self.onRegistrationExpired()
         }
         return new
@@ -176,7 +176,7 @@ public final class LinkServer {
         }
         ticket = nil
         active[number]?.end(.cut("スマホを登録し直した")) // 前の鍵の接続
-        log("スマホを登録しました")
+        log(said("スマホを登録しました"))
         if let phone = book.phones.first(where: { $0.number == number }) { onRegistered(phone) }
         return true
     }
@@ -187,7 +187,7 @@ public final class LinkServer {
         // start の前なので、暗号の通信はまだ始まっていない
         guard case .hostPort(.ipv4(let client), _) = connection.endpoint,
               case .hostPort(.ipv4(let local), _)? = connection.currentPath?.localEndpoint else {
-            note("address", "相手のアドレスがわからないので拒否しました")
+            note("address", said("相手のアドレスがわからないので拒否しました"))
             return connection.cancel()
         }
         switch admit(Entry(client: client, local: local)) {
@@ -219,7 +219,7 @@ public final class LinkServer {
         // 別のスマホの接続は切らない（切ると、つなぎ直して奪い合いになる）
         let old = active.updateValue(phone, forKey: number)
         old?.end(.cut("新しい接続に入れ替え"))
-        log("スマホがつながりました")
+        log(said("スマホがつながりました"))
         debug("connected", ["phone": phone.name, "replaced": old != nil], nil)
         onPhones(active.count)
         onConnected(phone)
@@ -231,15 +231,15 @@ public final class LinkServer {
         if ticket?.user == id { ticket?.user = nil } // 登録の途中で切れた。もう一度写せば続けられる
         if let number = phone.phone {
             if active[number] === phone { active[number] = nil } // 入れ替わったあとなら、新しいほうを消さない
-            log("スマホとの接続が切れました")
+            log(said("スマホとの接続が切れました"))
             debug("disconnected", ["phone": phone.name, "why": reason.text, "seconds": phone.seconds], nil)
             onDisconnected(phone)
             onPhones(active.count)
         }
         switch reason {
-        case .rejected(let why): note("link", "接続を断りました: \(why)")
-        case .broken(let why) where phone.phone == nil: note("link-error", "接続が途中で切れました: \(why)")
-        case .phoneClosed where phone.phone == nil: note("link-error", "接続が途中で切れました")
+        case .rejected(let why): note("link", said("接続を断りました: %@", said(why)))
+        case .broken(let why) where phone.phone == nil: note("link-error", said("接続が途中で切れました: %@", said(why)))
+        case .phoneClosed where phone.phone == nil: note("link-error", said("接続が途中で切れました"))
         default: break
         }
     }

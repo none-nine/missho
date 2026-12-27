@@ -231,7 +231,7 @@ public final class PhoneConnection {
     /// 種類だけを返す。説明文には IP が入ることがあるので使わない
     private static func describe(_ error: NWError) -> String {
         switch error {
-        case .posix(let code): return "通信 \(code.rawValue)"
+        case .posix(let code): return said("通信 %d", Int(code.rawValue))
         case .tls(let status): return "TLS \(status)"
         case .dns(let code): return "DNS \(code)"
         default: return "不明"

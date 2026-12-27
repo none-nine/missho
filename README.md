@@ -1,366 +1,375 @@
 <div align="center">
 
-<img src="images/readme/icon.png" alt="Missho のアイコン" width="160">
+<img src="images/readme/icon.png" alt="Missho icon" width="160">
 
-<h1>Missho（密書）<br><sup><sub>Android と Mac で、コピーした文章を共有するアプリ</sub></sup></h1>
+<h1>Missho（密書）<br><sup><sub>Ninja Secret Letter</sub></sup></h1>
 
-<img src="https://img.shields.io/badge/macOS-13%2B-1F2D4D?logo=apple&logoColor=white" alt="macOS 13 以降">
-<img src="https://img.shields.io/badge/Android-13%2B-3DDC84?logo=android&logoColor=white" alt="Android 13 以降">
+<img src="https://img.shields.io/badge/macOS-13%2B-1F2D4D?logo=apple&logoColor=white" alt="macOS 13 or later">
+<img src="https://img.shields.io/badge/Android-13%2B-3DDC84?logo=android&logoColor=white" alt="Android 13 or later">
 <img src="https://img.shields.io/badge/Swift-F05138?logo=swift&logoColor=white" alt="Swift">
 <img src="https://img.shields.io/badge/Kotlin-7F52FF?logo=kotlin&logoColor=white" alt="Kotlin">
-<a href="LICENSE"><img src="https://img.shields.io/badge/license-GPL%20v3-blue" alt="ライセンス GPL v3"></a>
+<a href="LICENSE"><img src="https://img.shields.io/badge/license-GPL%20v3-blue" alt="License: GPL v3"></a>
 
-スマホでコピーすれば Mac で、Mac でコピーすればスマホで、そのまま貼り付けられます。
+Share copied text between your Android phone and your Mac.<br>Copy on one, paste on the other.
+
+<hr>
+<h3>🌐 English&nbsp;&nbsp;｜&nbsp;&nbsp;<a href="README.ja.md">日本語の説明はこちら</a></h3>
+<hr>
 
 <p>
-  <img src="images/readme/android-register.png" alt="登録の画面" height="400">
-  <img src="images/readme/android-connected.png" alt="接続中の画面" height="400">
+  <img src="images/readme/android-register-en.png" alt="Pairing screen" height="400">
+  <img src="images/readme/android-connected-en.png" alt="Connected screen" height="400">
 </p>
 
 </div>
 
-## ✨ 特徴
+## ✨ Features
 
-### 🏠 同じ Wi-Fi の中で完結
+### 🏠 Stays on your Wi-Fi
 
-2つのアプリが直接やりとりします。インターネット上のサービスもアカウントも使いません。
+The two apps talk to each other directly. No online service, no account.
 
-### 🔒 暗号化
+### 🔒 Encrypted
 
-通信は TLS 1.3 で暗号化し、QR コードで登録した相手とだけつながります。
+Everything is sent over TLS 1.3, and only between devices you have paired with a QR code.
 
-### 📍 場所を選ぶ
+### 📍 Only where you trust
 
-Mac は、信頼するネットワークとして登録した場所でだけ受け付けます。
+Your Mac accepts connections only on networks you have marked as trusted.
 
-### 📝 文章だけ
+### 📝 Text only
 
-画像やファイルは送りません。
+Images and files are not sent.
 
-### 🔋 電池にやさしい
+### 🔋 Easy on the battery
 
-スマホは、画面がついていてロックを解除している間だけつなぎます。
+Your phone connects only while its screen is on and unlocked.
 
-### 🔗 Apple デバイスにも共有される
+### 🔗 Reaches your Apple devices too
 
-Mac と Apple デバイス（iPhone・iPad など）でユニバーサルクリップボードを使っていれば、Android でコピーした文章を、アプリを入れなくても Apple デバイスで貼り付けられます。逆もできます。
+If you use Universal Clipboard between your Mac and your other Apple devices (iPhone, iPad and so on), text copied on Android can be pasted there too, with nothing extra to install. It also works the other way around.
 
-※iPad でのみ確認しています。
+Tested only with an iPad so far.
 
-### 🥷 忍者がいます
+### 🥷 There is a ninja
 
-スマホの画面で、忍者がつながり具合を知らせます。
+*Missho* (密書) is Japanese for "secret letter". A ninja on your phone carries yours, and shows you how the connection is doing.
 
 > [!IMPORTANT]
-> **現在はベータ版です**
+> **Missho is in beta**
 >
-> 確かめた機種が少ないので、試してくれる人を探しています。特に、次のことを知りたいです。
+> It has been tested on only a few devices, so testers are very welcome. These are the things I most want to know:
 >
-> - Pixel 以外の Android で、コピーが届くか
-> - macOS 27 と、Intel の Mac で動くか
-> - iPhone でも、iPad と同じように Mac を通してつながるか
+> - Does copying work on Android phones other than Pixel?
+> - Does it run on macOS 27, or on an Intel Mac?
+> - Does text reach an iPhone through the Mac, as it does with an iPad?
 >
-> 動いた・動かなかったのどちらでも、[Issues](https://github.com/none-nine/missho/issues) か、X（[@NoneNine999](https://x.com/NoneNine999)）のメッセージで教えてもらえると助かります。Android の「アプリについて」の「すべてコピー」で、バージョンと機種を貼り付けられます。
+> Whether it worked or not, please let me know in [Issues](https://github.com/none-nine/missho/issues) or by message on X ([@NoneNine999](https://x.com/NoneNine999)). On Android, "Copy all" on the "About" screen gives you the version and phone model to paste in.
 >
-> **コピーした文章、Wi-Fi の名前、IP アドレスは書かないでください。** 画面の画像にも写っていないか、確かめてください。
+> **Please don't include copied text, Wi-Fi names or IP addresses.** Check that they don't appear in your screenshots either.
 >
-> - 更新のときに、登録のやり直しをお願いすることがあります
-> - 自動では更新されません。新しい版は [Releases](https://github.com/none-nine/missho/releases) に置きます
-> - 個人が趣味で作っているので、返事が遅れたり、希望に応えられなかったりすることがあります
+> - An update may require you to pair your devices again
+> - There are no automatic updates. New versions are posted in [Releases](https://github.com/none-nine/missho/releases)
+> - This is one person's hobby project. Replies may be slow, and I can't promise to add every request
+> - This page was translated from Japanese. Corrections to the English are welcome too
 
-## 📋 使う前に
+## 📋 Requirements
 
-|         | 条件            | 動作を確認したもの                                   |
-| ------- | --------------- | ---------------------------------------------------- |
-| Mac     | macOS 13 以降   | macOS 26.5（Apple シリコン）                         |
-| Android | Android 13 以降 | Pixel 8a（Android 17）、仮想スマホ（Android 13〜16） |
+|         | Requires            | Tested on                                                 |
+| ------- | ------------------- | --------------------------------------------------------- |
+| Mac     | macOS 13 or later   | macOS 26.5 (Apple silicon)                                |
+| Android | Android 13 or later | Pixel 8a (Android 17), Android emulators (Android 13–16)  |
 
-Intel の Mac 用にも組み立てられますが、実物では確かめていません。
+The Mac app is also built for Intel, but it has not been tested on a real Intel Mac.
+
+Both apps are available in English and Japanese, and follow the language of your device.
 
 > [!WARNING]
-> Android（Missho:A）は、コピーに気づくために Android の「ユーザー補助」を使います。一部のアプリは、セキュリティ対策のため、ストアを通さずに入れたアプリのユーザー補助がオンになっていると使えなくなることがあります。その場合は、使う間だけ、Android（Missho:A）のユーザー補助をオフにしてください。
+> Android (Missho:A) uses Android's Accessibility feature to notice when you copy something. As a security measure, some apps refuse to run while Accessibility is on for an app installed from outside a store. If that happens, turn off Accessibility for Android (Missho:A) while you use that app.
 >
-> アプリの画面の**共有のスイッチをオフにするだけでは、使えるようになりません。**
+> **Turning off the sharing switch in Missho is not enough.**
 
-## 🚀 導入
+## 🚀 Installation
 
-### 💻 1. Mac（Missho:M）を入れる
+### 💻 1. Install on your Mac (Missho:M)
 
-1. [Releases](https://github.com/none-nine/missho/releases) から `MisshoM.dmg` をダウンロードする
-2. 開いて、`MisshoM.app` を「アプリケーション」フォルダへドラッグする
-3. `MisshoM.app` を開く
+1. Download `MisshoM.dmg` from [Releases](https://github.com/none-nine/missho/releases)
+2. Open it and drag `MisshoM.app` to the Applications folder
+3. Open `MisshoM.app`
 
-初めて開くと、macOS の警告が出ます。次の「警告が出たときの開き方」を見てください。警告が出る理由は、最後のほうの「署名していない理由」に書いています。
+macOS shows a warning the first time. See "If macOS shows a warning" below. The reason for the warning is explained near the end, in "Why the app isn't signed".
 
-起動すると、メニューバーに巻物のアイコンが出ます。macOS が次のことを聞いてきたら、許可してください。
+Once it is running, a scroll icon appears in the menu bar. If macOS asks about the following, please allow them.
 
-- 外からの接続：ファイアウォールの設定によっては、初めて開いたときに確認が出ます。許可しないと、スマホとつながりません。許可したあと、つながるまで10秒ほどかかることがあります
-- ローカルネットワークへのアクセス：許可しないと、Mac の IP アドレスが変わったときに、スマホが Mac を見つけられません
+- Incoming connections: depending on your firewall settings, macOS may ask the first time you open the app. Your phone can't connect unless you allow it. After you do, connecting can take about 10 seconds
+- Access to your local network: without this, your phone can't find your Mac after the Mac's IP address changes
 
-#### 警告が出たときの開き方
+#### If macOS shows a warning
 
-上の Releases からダウンロードしたものだけを開いてください。
+Only open a copy you downloaded from the Releases page above.
 
-macOS 15 以降：
+macOS 15 or later:
 
-1. `MisshoM.app` を開く。「“MisshoM.app”は開いていません」と出たら、「完了」を押す（「ゴミ箱に入れる」は押さない）
-2. 「システム設定」→「プライバシーとセキュリティ」を開き、下のほうにある「このまま開く」を押す
-3. もう一度確認が出たら「このまま開く」を押し（ここでも、青い「ゴミ箱に入れる」は押さない）、Mac のパスワードか Touch ID で許可する
+1. Open `MisshoM.app`. When you see "“MisshoM.app” Not Opened", click "Done" (not "Move to Trash")
+2. Go to System Settings → Privacy & Security, scroll down, and click "Open Anyway"
+3. If you are asked again, click "Open Anyway" (again, not the blue "Move to Trash" button), then approve with your Mac password or Touch ID
 
-「このまま開く」は、1のあと約1時間だけ表示されます。見当たらないときは、1からやり直してください。
+"Open Anyway" is shown only for about an hour after step 1. If you can't find it, start again from step 1.
 
-macOS 13・14：Finder で `MisshoM.app` を Control キーを押しながらクリックし、「開く」→「開く」を選びます。
+macOS 13 and 14: in Finder, Control-click `MisshoM.app` and choose "Open", then "Open" again.
 
 <details>
-<summary><b>それでも開けないとき</b></summary>
+<summary><b>If it still won't open</b></summary>
 
-「このまま開く」が出ない場合や、アプリがゴミ箱に移された場合は、次のようにします。
+If "Open Anyway" doesn't appear, or the app was moved to the Trash:
 
-1. Releases からダウンロードし直し、`MisshoM.app` を「アプリケーション」フォルダへ入れる（まだ開かない）
-2. 「ターミナル」を開き、次のコマンドを実行する
-3. `MisshoM.app` を開く
+1. Download it again from Releases and put `MisshoM.app` in the Applications folder (don't open it yet)
+2. Open Terminal and run the command below
+3. Open `MisshoM.app`
 
 ```bash
 xattr -dr com.apple.quarantine /Applications/MisshoM.app
 ```
 
-これは、ダウンロードしたファイルに macOS が付ける「確認が必要」の印を、`MisshoM.app` からだけ外すコマンドです。Mac 全体の設定は変わりません。macOS の確認を省くことになるので、上の Releases からダウンロードしたものにだけ使ってください。
+macOS marks downloaded files as "needs checking". This command removes that mark from `MisshoM.app` only, and changes no other setting on your Mac. Because it skips a macOS check, use it only on a copy downloaded from the Releases page above.
 
 </details>
 
-警告が出たときの操作は、最初の1回だけです。新しい版に入れ替えたときは、もう一度必要になることがあります。
+You only need to do this once. You may have to do it again after installing a new version.
 
-### 📱 2. Android（Missho:A）を入れる
+### 📱 2. Install on your phone (Missho:A)
 
-スマホで [Releases](https://github.com/none-nine/missho/releases) を開き、`missho-0.9.apk` のような名前のファイル（数字は版の番号）をダウンロードして開きます。
+On your phone, open [Releases](https://github.com/none-nine/missho/releases), then download and open the file named like `missho-0.9.1.apk` (the number is the version).
 
-途中で次の表示が出ることがあります。
+You may see these messages along the way.
 
-- 「不明なアプリをインストールすることはできません」：「設定」を開き、ダウンロードに使ったアプリを許可します
-- Google Play プロテクトの「アプリのスキャンをおすすめします」：スキャンすると、アプリが Google に送られます。送らずに入れるときは、「詳細」→「スキャンせずにインストール」を押します
+- "Your phone currently isn't allowed to install unknown apps from this source": tap "Settings" and allow the app you downloaded with
+- Google Play Protect recommends scanning the app: scanning sends the app to Google. To install without sending it, tap "More details" → "Install without scanning"
 
-### 🤝 3. 登録する
+### 🤝 3. Pair them
 
-始める前に、スマホを Mac と同じネットワークの Wi-Fi につないでおきます。
+First, connect your phone to Wi-Fi on the same network as your Mac.
 
-**① Mac（Missho:M）で：QR コードを出す**
+**① On your Mac (Missho:M): show the QR code**
 
-1. メニューバーの巻物を押し、「設定…」を開く
-2. 「ネットワークを信頼してスマホを登録」を押す。QR コードが出る
+1. Click the scroll in the menu bar and open "Settings…"
+2. Click "Trust Network and Pair Phone". A QR code appears
 
-**② Android（Missho:A）で：QR コードを読み取る**
+**② On Android (Missho:A): scan the QR code**
 
-1. アプリを開き、「QR コードを読み取る」を押す
-2. Mac の画面に出ている QR コードを、カメラに写す
+1. Open the app and tap "Scan QR code"
+2. Point the camera at the QR code on your Mac
 
-**③ Android（Missho:A）で：ユーザー補助をオンにする**
+**③ On Android (Missho:A): turn on Accessibility**
 
-1. アプリの画面の「設定を開く」を押す。Android のユーザー補助の設定が開く
-2. 一覧から「Missho:A」を選び、オンにする
-3. 「デバイスのフル コントロールを許可しますか？」と出たら、「許可」を押す
+1. Tap "Open settings" in the app. Android's Accessibility settings open
+2. Choose "Missho:A" from the list and turn it on
+3. If Android asks whether to allow Missho:A to have full control of your device, tap "Allow"
 
-この確認は、ユーザー補助を使うアプリに共通の文です。Android（Missho:A）は、コピーに気づくためだけに使い、画面の中身は読みません。
+Android shows that same question for every app that uses Accessibility. Android (Missho:A) uses it only to notice when you copy something. It does not read what is on your screen.
 
-スマホの画面に「接続中」と出たら完了です。
+When your phone says "Connected", you're done.
 
-QR コードは3分で使えなくなります。切れたら、Mac で新しいものを出してください。カフェなど、ほかの人も使うネットワークは信頼しないでください。
+A QR code expires after 3 minutes. If yours has expired, show a new one on your Mac. Don't trust networks that strangers also use, such as those in cafés.
 
-### ユーザー補助をオンにできないとき
+### If you can't turn on Accessibility
 
-Android は、ファイルから入れたアプリのユーザー補助をオンにできないようにしています。スマホで、次の順に解除します。同じ手順は、アプリの画面の「オンにできないときは」でも見られます。
+Android blocks Accessibility for apps installed from a file. Follow these steps on your phone to allow it. The same steps are in the app, under "Can't turn it on?".
 
-1. ユーザー補助の設定で「Missho:A」を押し（灰色でも押せます）、「制限付き設定」か「アプリはアクセスを拒否されました」と出たら、その表示を閉じる
-2. 「Missho:A」の「アプリ情報」を開き、右上の「⋮」から「制限付き設定を許可」（Android 15 では「制限付きの権限の許可」）を押す
-3. もう一度ユーザー補助の設定で「Missho:A」を開き、オンにする
+1. In the Accessibility settings, tap "Missho:A" (you can tap it even if it is grayed out). When you see "Restricted setting" or "App was denied access", close the message
+2. Open "App info" for Missho:A, tap "⋮" at the top right, and tap "Allow restricted settings"
+3. Go back to the Accessibility settings, open "Missho:A" again, and turn it on
 
-「⋮」は、1で一度断られるまで出ません。Android 13 では、開き方によっても出ないことがあります。そのときは、スマホの設定の「アプリ」の一覧から「Missho:A」を開いてください。項目の名前は、Android の版や機種で違うことがあります。
+"⋮" doesn't appear until you have been refused once in step 1. On Android 13, it may also be missing depending on how you got there. If so, open Missho:A from the list under "Apps" in your phone's settings. Names may differ between Android versions and phones.
 
-## 📖 使い方
+## 📖 Using Missho
 
-登録したあとは、いつもどおりコピーして貼り付けるだけです。
+Once paired, just copy and paste as usual.
 
-コピーしてから2分以内なら、つながっていなくても、次につながったときに届きます。この時間は Mac の設定で変えられます（0 で無制限）。
+If your devices aren't connected when you copy, the text is delivered the next time they connect, as long as that is within 2 minutes. You can change this time in the Mac's settings (0 means no limit).
 
-### Mac（Missho:M）
+### Mac (Missho:M)
 
-| アイコン                                                                  | 意味                                       |
-| ------------------------------------------------------------------------- | ------------------------------------------ |
-| <img src="images/readme/menu-on.png" alt="" width="32"> 塗りの巻物        | 受信中                                     |
-| <img src="images/readme/menu-off.png" alt="" width="32"> 線の巻物         | 停止中・準備中                             |
-| <img src="images/readme/menu-attention.png" alt="" width="32"> 「！」付き | 確認が必要。メニューの一番上に理由が出ます |
+| Icon                                                                             | Meaning                                                     |
+| -------------------------------------------------------------------------------- | ----------------------------------------------------------- |
+| <img src="images/readme/menu-on.png" alt="" width="32"> Filled scroll            | Ready to receive                                            |
+| <img src="images/readme/menu-off.png" alt="" width="32"> Outlined scroll         | Stopped or starting up                                      |
+| <img src="images/readme/menu-attention.png" alt="" width="32"> With a "!"        | Needs your attention. The reason is at the top of the menu  |
 
-| やりたいこと                       | 操作                                              |
-| ---------------------------------- | ------------------------------------------------- |
-| Mac のコピーを自動で送る・送らない | メニューの「自動で送る」                          |
-| 今のコピーを送る                   | メニューの「スマホへ送る」                        |
-| しばらく止める・再開する           | メニューの「停止」「開始」                        |
-| 別の場所でも使う                   | 設定の「現在のネットワークを追加」                |
-| スマホを増やす・外す               | 設定の「スマホを登録」「一覧を見る…」（10台まで） |
-| 記録を見る                         | 設定の「ログを開く」                              |
+| To do this                                       | Do this                                                         |
+| ------------------------------------------------ | --------------------------------------------------------------- |
+| Choose whether Mac copies are sent automatically | "Send Automatically" in the menu                                |
+| Send what you have copied now                    | "Send to Phone" in the menu                                     |
+| Pause or resume                                  | "Stop" or "Start" in the menu                                   |
+| Use Missho in another place                      | "Add Current Network" in Settings                               |
+| Add or remove phones                             | "Pair Phone" or "View List…" in Settings (up to 10 phones)      |
+| See the log                                      | "Open Log" in Settings                                          |
 
-設定の画面：
+The Settings window:
 
-<img src="images/readme/mac-settings.png" alt="Mac（Missho:M）の設定の画面" width="380">
+<img src="images/readme/mac-settings-en.png" alt="Settings window of Missho:M on the Mac" width="380">
 
-### Android（Missho:A）
+### Android (Missho:A)
 
-| やりたいこと                                     | 操作                                                                       |
-| ------------------------------------------------ | -------------------------------------------------------------------------- |
-| 共有を止める・再開する                           | 画面の大きなスイッチ。クイック設定にタイルも追加できます                   |
-| 別の Mac に替える・登録し直す                    | メニューの「Mac を登録し直す」                                             |
-| 登録をやめる                                     | メニューの「登録を解除」                                                   |
-| 記録を見る                                       | メニューの「ログを表示」                                                   |
-| 「クリップボードにアクセスしました」の通知を消す | メニューの「クリップボードのアクセス通知」。すべてのアプリの通知が消えます |
+| To do this                                      | Do this                                                                              |
+| ----------------------------------------------- | ------------------------------------------------------------------------------------ |
+| Pause or resume sharing                         | The large switch on the screen. You can also add a tile to Quick Settings            |
+| Change to another Mac, or pair again            | "Pair with Mac again" in the menu                                                    |
+| Stop using this Mac                             | "Unpair" in the menu                                                                 |
+| See the log                                     | "Show log" in the menu                                                               |
+| Hide Android's clipboard access messages        | "Clipboard access messages" in the menu. This hides them for every app               |
 
-登録できる Mac は1台です。スマホを買い替えたら、新しいスマホで登録し直してください（登録は引き継がれません）。
+You can pair with one Mac. If you get a new phone, pair it again (pairing is not carried over).
 
-## ❓ 困ったとき
+## ❓ Troubleshooting
 
-| 表示や症状                                       | 確かめること                                                                                                                               |
-| ------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------ |
-| Mac が応答しません                               | Mac がスリープしていないか、メニューで「停止」にしていないか。元に戻すと、スマホを使っている間に自動でつながります（約10秒ごとに試します） |
-| Mac が見つかりません                             | スマホが、Mac と同じネットワークの Wi-Fi にいるか                                                                                          |
-| Mac を確認できません                             | 登録した Mac と違うか、登録が古くなっています。QR コードを読み取り直してください                                                           |
-| 「未登録のネットワークに接続中です」             | ルーターを替えた、または場所を移った。信頼できる場所なら、設定の「現在のネットワークを追加」                                               |
-| 「クリップボードの読み取りが許可されていません」 | メニューの「システム設定で許可する…」                                                                                                      |
-| 「証明書のファイルが壊れています」               | メニューの「証明書を作り直す…」。そのあと、スマホで QR コードを読み取り直します                                                            |
-| 「ポート…は他のアプリが使用中です」              | 設定でポート番号を変えます                                                                                                                 |
-| どの表示も出ていないのに、つながらない           | macOS のファイアウォールの設定で、Mac（Missho:M）が止められていないか。スマホで VPN を使っていれば、一度切って試します                     |
+| Message or problem                             | What to check                                                                                                                                                         |
+| ---------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| "Mac isn't responding"                         | Is the Mac asleep, or did you choose "Stop" in the menu? Once it is back, your phone reconnects by itself while you are using it (it tries about every 10 seconds)     |
+| "Mac not found"                                | Is your phone on Wi-Fi on the same network as your Mac?                                                                                                               |
+| "Can't verify Mac"                             | This is not the Mac you paired with, or the pairing is out of date. Scan the QR code again                                                                            |
+| "Connected to a network you haven't trusted"   | You changed your router or moved somewhere else. If you trust this place, use "Add Current Network" in Settings                                                       |
+| "Not allowed to read the clipboard"            | Choose "Allow in System Settings…" in the menu                                                                                                                        |
+| "The certificate file is damaged"              | Choose "Recreate Certificate…" in the menu, then scan the QR code again on your phone                                                                                 |
+| "Port … is in use by another app"              | Change the port number in Settings                                                                                                                                    |
+| No message, but it won't connect               | Is Mac (Missho:M) blocked in the macOS firewall settings? If your phone uses a VPN, turn it off and try again                                                         |
 
-## 🔒 安全の仕組み
+## 🔒 Security
 
-コピーした文章は、暗号化して、登録したスマホと Mac の間だけでやりとりします。開発者を含め、ほかの相手には送りません。
+Copied text is encrypted and travels only between your Mac and the phones you have paired. It is not sent to anyone else, including the developer.
 
-### つながるまで
+### How a connection is made
 
 ```
-1. Mac    ：信頼するネットワークの中から来た接続か、確かめる
-      ↓
-2. 両方   ：TLS 1.3 で通信を暗号化する
-      ↓
-3. スマホ ：証明書の指紋が、登録したものと同じか確かめる
-      ↓
-4. Mac    ：スマホが正しい鍵を持っているか確かめる
-      ↓
-5. スマホ ：Mac が正しい鍵を持っているか確かめる
-      ↓
-   文章のやりとりを始める
+1. Mac   : checks that the connection comes from inside a trusted network
+              ↓
+2. Both  : encrypt the connection with TLS 1.3
+              ↓
+3. Phone : checks that the certificate fingerprint matches the paired one
+              ↓
+4. Mac   : checks that the phone has the right key
+              ↓
+5. Phone : checks that the Mac has the right key
+              ↓
+           Text can now be shared
 ```
 
-どこか1つでも合わなければ、文章を送る前に接続を切ります。
+If any one of these fails, the connection is closed before any text is sent.
 
-### 登録
+### Pairing
 
-- QR コードに入っているのは、接続先、Mac の証明書の指紋（SHA-256）、使い捨ての合言葉（128ビットの乱数）です。ふだんの通信に使う鍵は入っていません
-- 合言葉は3分で切れ、1回登録すると使えなくなります。新しい QR コードを出すと、前のものは無効になります
-- Mac は、スマホごとに別の鍵（256ビットの乱数）を作り、暗号化した通信の中で渡します。スマホをなくしても、その1台だけ登録を外せます
+- The QR code contains the address to connect to, the fingerprint (SHA-256) of the Mac's certificate, and a one-time secret (128 random bits). It does not contain the key used for everyday connections
+- The secret expires after 3 minutes and works only once. Showing a new QR code cancels the previous one
+- The Mac creates a separate key (256 random bits) for each phone and hands it over inside the encrypted connection. If you lose a phone, you can unpair just that one
 
-### 通信
+### Connections
 
-- **暗号化**：TLS 1.3 だけを使い、古い方式の接続は受け付けません。暗号化の鍵は接続のたびに新しく作るので、通信を記録され、あとで証明書の秘密鍵を知られても、過去の通信は解読できません
-- **Mac の確認**：スマホは、QR コードで受け取った証明書の指紋と毎回照らし合わせます。違えば、すぐに切ります
-- **お互いの確認**：スマホと Mac は、登録のときの鍵を持っていることを、毎回証明し合います（HMAC-SHA256）。鍵そのものは送りません。計算には毎回変わる乱数と証明書の指紋を混ぜるので、前の通信を録って送り直しても、間に入って中継しても通りません
+- **Encryption**: only TLS 1.3 is accepted; older versions are refused. New encryption keys are made for every connection, so even if someone records your traffic and later obtains the certificate's private key, past connections can't be decrypted
+- **Checking the Mac**: the phone compares the Mac's certificate with the fingerprint from the QR code every time, and disconnects at once if it differs
+- **Checking each other**: every time, the phone and the Mac prove to each other that they hold the key from pairing (HMAC-SHA256). The key itself is never sent. The calculation includes fresh random numbers and the certificate fingerprint, so neither replaying an old connection nor relaying one from the middle will work
 
-### 受け付ける相手
+### Who can connect
 
-- Mac は、信頼するネットワークにつながっているときに、同じネットワークの中から来た接続だけを受け付けます。それ以外は、暗号化した通信を始める前に断ります
-- 1つの相手から受け付ける接続は、1分に30回までです
-- 登録したスマホだと確かめ終わるまでは、確認に必要な短いデータ（1回に64バイトまで）しか受け取りません。15秒以内に確認が終わらなければ切ります。知らない相手に、大きなデータを送りつけられたり、接続を長く占有されたりしないためです
-- スマホは自分からつなぎに行くだけで、外からの接続を待ち受けません
-- Mac を見つけるための知らせに、Mac の名前や利用者の名前は載せません
+- The Mac accepts only connections from inside the same network, and only while it is on a trusted network. Anything else is refused before encryption even starts
+- Each address can make up to 30 connections per minute
+- Until a phone has been verified, the Mac accepts only the short messages needed to do so (up to 64 bytes each), and disconnects if that takes longer than 15 seconds. This keeps strangers from sending large amounts of data or holding connections open
+- The phone only makes connections. It never waits for incoming ones
+- The announcement that lets your phone find your Mac does not include the Mac's name or your user name
 
-### 鍵と登録のデータ
+### Keys and pairing data
 
-- **Mac**：証明書、スマホの鍵、信頼するネットワークの一覧を、AES-GCM で暗号化して保存します。暗号化に使う鍵は、Mac の Secure Enclave（鍵を外に出さない専用の部品）と結び付いていて、ファイルをほかの Mac に写しても開けません（Secure Enclave を備えた Mac の場合）
-- **スマホ**：鍵を Android Keystore（鍵専用の保管庫）に入れます。計算に使えるだけで、アプリ自身も取り出せません
-- Android（Missho:A）の登録と設定は、バックアップにも、買い替えのときのデータ移行にも含めません
-- 登録の追加と解除、ポート番号の変更、証明書の作り直しの前には、Touch ID か Mac のパスワードで本人を確かめます（設定の「重要な編集を保護」）。パスワードは macOS が受け取り、Missho には渡りません
+- **Mac**: the certificate, the phones' keys and the list of trusted networks are stored encrypted with AES-GCM. The key for this is tied to the Mac's Secure Enclave (a dedicated chip that never lets keys out), so the files can't be opened on another Mac (on Macs that have a Secure Enclave)
+- **Phone**: the key is kept in the Android Keystore. It can be used for calculations, but not even the app itself can take it out
+- Pairing data and settings of Android (Missho:A) are left out of backups and phone-to-phone transfers
+- Touch ID or your Mac password is required before pairing or unpairing, changing the port number, or recreating the certificate ("Protect Important Changes" in Settings). macOS handles the password; Missho never sees it
 
-### コピーした文章
+### Copied text
 
-- 「共有しないで」の印が付いたコピーは、送りません。多くのパスワード管理アプリが、この印を付けています
-- コピーしてから時間がたったもの（初めは2分）は渡しません
-- 文章をファイルに保存しません。ふだんのログに残すのは時刻、結果、文字数などで、文章は残しません
+- Copies marked as private are not sent. Many password managers add this mark
+- Text that was copied too long ago (2 minutes by default) is not delivered
+- Copied text is not saved to a file. The normal log keeps only things like times, results and character counts, never the text itself
 
-### 使う権限
+### Permissions
 
-- Android（Missho:A）のユーザー補助は、クリップボードが変わったことに気づくためのものです。受け取るのは Android のシステム画面からの知らせだけで、画面の中身を読む権限は求めません
-- カメラは、QR コードを読み取るときだけ使います
-- 広告、利用状況の収集、アカウントの登録はありません
+- Accessibility lets Android (Missho:A) notice that the clipboard has changed. It receives only notices from Android's own system screens, and does not ask for permission to read what is on your screen
+- The camera is used only to scan the QR code
+- There are no ads, no usage tracking and no accounts
 
-### 使うときのお願い
+### Please keep in mind
 
-- 「共有しないで」の印を付けないアプリでコピーしたパスワードは、ほかの文章と同じように届きます
-- Mac に届いた文章は、Apple のユニバーサルクリップボードを使っていると、iPhone や iPad にも届くことがあります
-- 信頼するネットワークに登録するのは、自宅など、使う人が分かっている場所だけにしてください
+- Passwords copied from an app that doesn't mark them as private are shared like any other text
+- If you use Apple's Universal Clipboard, text that reaches your Mac may also reach your iPhone or iPad
+- Trust only networks where you know who is using them, such as your home
 
-安全上の問題に気づいたら、公開の Issue には書かず、GitHub の「Security」→「Report a vulnerability」から知らせてください。
+If you find a security problem, please don't post it in a public Issue. Report it on GitHub under "Security" → "Report a vulnerability".
 
-## 🧹 消すとき
+## 🧹 Uninstalling
 
-**Mac**：設定の「ログイン時に起動」をオフにして終了し、次を消します。
+**Mac**: turn off "Launch at Login" in Settings, quit the app, and delete these:
 
-- 「アプリケーション」フォルダの `MisshoM.app`（自分で組み立てたときは `~/Applications/MisshoM.app`）
-- `~/Library/Application Support/Missho`（登録のデータ）
-- `~/Library/Preferences/io.github.none-nine.missho.plist`（設定）
-- `~/Library/Logs/MisshoReceiver.log`（記録）
+- `MisshoM.app` in the Applications folder (`~/Applications/MisshoM.app` if you built it yourself)
+- `~/Library/Application Support/Missho` (pairing data)
+- `~/Library/Preferences/io.github.none-nine.missho.plist` (settings)
+- `~/Library/Logs/MisshoReceiver.log` (log)
 
-**スマホ**：Android（Missho:A）をアンインストールします。
+**Phone**: uninstall Android (Missho:A).
 
-## 🔧 開発する人へ
+## 🔧 For developers
 
-| 場所       | 中身                                                                                                                |
-| ---------- | ------------------------------------------------------------------------------------------------------------------- |
-| `mac/`     | Mac（Missho:M）。Swift で書いています。外部ライブラリなし                                                           |
-| `android/` | Android（Missho:A）。Kotlin で書いています。外部ライブラリは、QR コードを読む ZXing だけ（`android/lib/README.md`） |
+| Folder     | Contents                                                                                                              |
+| ---------- | --------------------------------------------------------------------------------------------------------------------- |
+| `mac/`     | Mac (Missho:M), written in Swift. No external libraries                                                               |
+| `android/` | Android (Missho:A), written in Kotlin. The only external library is ZXing, for QR codes (`android/lib/README.md`)     |
 
-### 組み立てて入れる
+Comments in the code are in Japanese.
 
-Mac は、Xcode か Command Line Tools が必要です。`~/Applications/MisshoM.app` に入ります。
+### Build and install
+
+On the Mac, you need Xcode or the Command Line Tools. This installs to `~/Applications/MisshoM.app`.
 
 ```bash
 ./mac/build.sh install
 ```
 
-Android は、Android Studio と、Android SDK の Platform 35・Build-Tools 35.0.0 が必要です。スマホの「USB デバッグ」をオンにして Mac につなぎ、次を実行します。
+For Android, you need Android Studio, plus Platform 35 and Build-Tools 35.0.0 from the Android SDK. Turn on USB debugging on your phone, connect it to your Mac, and run:
 
 ```bash
 ./android/app/build.sh install
 ```
 
-### 試験
+### Tests
 
 ```bash
-# 試験。Mac の実際の設定・ファイル・クリップボードには触れません
+# These don't touch your Mac's real settings, files or clipboard
 (cd mac && DEVELOPER_DIR=/Applications/Xcode.app/Contents/Developer swift test --scratch-path .build/xcode)
 (cd mac && swift build && ./build.sh trial)
-python3 mac/Tests/link_test.py   # 通信。スマホの役を Python が行う
-python3 mac/Tests/app_test.py    # メニューと設定
-./android/app/build.sh test      # スマホの「いつつなぎ直すか」の決まり
+python3 mac/Tests/link_test.py        # Connection. Python plays the phone
+python3 mac/Tests/app_test.py         # Menu and settings
+./android/app/build.sh test           # When the phone tries to reconnect
 ```
 
-Apple シリコンと Intel の両方で動くアプリは、`./mac/build.sh universal` でできます（`mac/.build/universal/MisshoM.app`）。
+`./mac/build.sh universal` builds an app that runs on both Apple silicon and Intel (`mac/.build/universal/MisshoM.app`).
 
-不具合を調べるときは、`tools/debug.sh on` で詳しい記録をとれます（初めはオフ）。**コピーした文章の先頭も残る**ので、終わったら `tools/debug.sh off` で止めてください。記録も消えます。
+To look into a problem, `tools/debug.sh on` turns on a detailed log (off by default). **It also keeps the beginning of copied text**, so run `tools/debug.sh off` when you're finished. That deletes the detailed log too.
 
-## 🍎 署名していない理由
+## 🍎 Why the app isn't signed
 
-Missho は、個人が費用をかけずに作っている無料のアプリです。Apple の署名と事前の確認（公証）を受けるには、有料の開発者登録（Apple Developer Program）が必要なため、受けていません。そのため、初めて開くときに macOS が警告を出します。
+Missho is a free app made by one person without a budget. Signing by Apple and its check before release (notarization) require paid membership in the Apple Developer Program, so Missho doesn't have them. That is why macOS shows a warning the first time you open it.
 
-警告は「Apple が確認していない」という意味で、マルウェアが見つかったという意味ではありません。ソースコードはすべて公開しているので、中身を確かめたり、自分で組み立てたりできます。
+The warning means "Apple hasn't checked this app". It doesn't mean malware was found. All the source code is public, so you can inspect it or build the app yourself.
 
-## 📄 ライセンス
+## 📄 License
 
 Copyright (C) 2026 NoneNine
 
-| 対象                                                  | 条件                                                                                                               |
-| ----------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------ |
-| コードと文書                                          | [GNU General Public License v3](LICENSE)。改造して配るときは、受け取った人にソースコードも同じ条件で渡してください |
-| 忍者と巻物の絵                                        | [別の条件](LICENSE-ART.md)。**改造版を配るときは、別の絵に差し替えてください**                                     |
-| ZXing（QR コードを読む部品）、Kotlin の標準ライブラリ | [Apache License 2.0](android/app/assets/apache-2.0.txt)                                                            |
+| What                                                        | Terms                                                                                                                             |
+| ----------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------- |
+| Code and documents                                          | [GNU General Public License v3](LICENSE). If you share a modified version, you must also provide its source under the same terms  |
+| The ninja and scroll artwork                                | [Separate terms](LICENSE-ART.md) (in Japanese). **If you share a modified version, replace the artwork with your own**            |
+| ZXing (reads QR codes) and the Kotlin standard library      | [Apache License 2.0](android/app/assets/apache-2.0.txt)                                                                           |
 
-無保証です。
+There is no warranty.
 
 <p align="center">
-  <img src="images/readme/ninja.gif" alt="巻物を受け取り、手を振る忍者" width="120">
+  <img src="images/readme/ninja.gif" alt="A ninja catching a scroll and waving" width="120">
 </p>

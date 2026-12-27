@@ -54,14 +54,14 @@ public final class Vault {
                 return
             }
             // 別の Mac から写したときなど。鍵は作り直せないので、登録からやり直す
-            notes.append("登録のデータの鍵を使えません。登録をやり直してください")
+            notes.append(said("登録のデータの鍵を使えません。登録をやり直してください"))
             moveAside(keyFile)
             Item.allCases.forEach { moveAside(sealed($0)) }
         }
         do {
             try begin()
         } catch {
-            notes.append("登録のデータを暗号にできません。次に起動したときに、また試します")
+            notes.append(said("登録のデータを暗号にできません。次に起動したときに、また試します"))
         }
     }
 
@@ -98,7 +98,7 @@ public final class Vault {
             guard let data = try readPrivately(plain(item)) else { continue }
             guard let copy = try? readPrivately(sealed(item)), (try? Self.open(copy, item, again)) == data else { return try undo() }
         }
-        for item in Item.allCases where unlink(plain(item).path) == 0 { notes.append("登録のデータを暗号にしました: \(item)") }
+        for item in Item.allCases where unlink(plain(item).path) == 0 { notes.append(said("登録のデータを暗号にしました: %@", "\(item)")) }
         self.key = again
     }
 

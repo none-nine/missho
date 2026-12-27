@@ -1,6 +1,6 @@
 // 試験用の入れ物。使い方: link-trial フォルダ 番号 [名前=値 …]
 //   confirm・idle・answer・settle・sleep・registration=秒  rate=1分の回数
-//   host=QR コードに入れる接続先（仮想スマホからは、Mac が 10.0.2.2 に見える）
+//   name=Mac の名前  host=QR コードに入れる接続先（仮想スマホからは、Mac が 10.0.2.2 に見える）
 // 証明書・登録済みのスマホ・記録は、渡されたフォルダに置く。
 // クリップボード・ネットワーク・名前の公開・画面の状態は、この中だけの代わりのもの。標準入力の1行ずつの指示で操作する:
 //   copy "文章"（JSON の形）  large 大きさ  secret on|off  broken on|off  unreadable on|off  stuck on|off（書き込みが終わらない）  show
@@ -95,7 +95,8 @@ var parts = Receiver.Parts()
 parts.clipboard = clipboard
 parts.network = network
 parts.announcer = TrialAnnouncer()
-parts.macName = { "試しのMac" }
+let macName = arguments.first { $0.hasPrefix("name=") }.map { String($0.dropFirst(5)) } ?? "試しのMac"
+parts.macName = { macName }
 parts.isDisplayAsleep = { dark.wrappedValue }
 parts.now = { monotonicSeconds() + ahead.wrappedValue }
 

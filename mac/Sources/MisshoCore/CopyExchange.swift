@@ -132,8 +132,8 @@ public final class CopyExchange {
         if let refused {
             server.debug("phone_to_mac", ["n": number, "phone": session.connection.name, "age_ms": age,
                                           "result": "\(refused)"], nil)
-            server.log(refused == .tooLarge ? "スマホのコピーは、大きすぎるので入れませんでした"
-                : "スマホのコピーは、有効時間を過ぎているので入れませんでした")
+            server.log(refused == .tooLarge ? said("スマホのコピーは、大きすぎるので入れませんでした")
+                : said("スマホのコピーは、有効時間を過ぎているので入れませんでした"))
             return session.connection.send(.received, Wire.bytes(number) + [refused.rawValue])
         }
         let copiedAt = now() - seconds
@@ -146,10 +146,10 @@ public final class CopyExchange {
                                                    "result": "\(result)", "ver": version], data)
                 switch result {
                 case .taken:
-                    self.server.log("受信しました(\(length)文字・スマホ)")
+                    self.server.log(said("受信しました(%d文字・スマホ)", length))
                     self.onReceived(length)
-                case .old: self.server.log("スマホのコピーは、Macのコピーより古いので入れませんでした")
-                default: self.server.log("スマホのコピーを、クリップボードに書けませんでした")
+                case .old: self.server.log(said("スマホのコピーは、Macのコピーより古いので入れませんでした"))
+                default: self.server.log(said("スマホのコピーを、クリップボードに書けませんでした"))
                 }
                 session.connection.send(.received, Wire.bytes(number) + [result.rawValue])
             }
@@ -190,9 +190,9 @@ public final class CopyExchange {
             }
             server.debug("gave_up", ["ver": copy.version, "phone": session.connection.name], nil)
         case .concealed:
-            server.log("パスワードなどの「共有しないで」の印があるため、スマホへ送りませんでした")
+            server.log(said("パスワードなどの「共有しないで」の印があるため、スマホへ送りませんでした"))
         case .tooLarge(let size):
-            server.log("大きすぎるためスマホへ送りませんでした(\(size)バイト)")
+            server.log(said("大きすぎるためスマホへ送りませんでした(%dバイト)", size))
         case .nothing(let why?) where why != session.noted: // 同じ理由は1回だけ
             session.noted = why
             server.debug("not_offered", ["phone": session.connection.name, "why": why], nil)
@@ -206,7 +206,7 @@ public final class CopyExchange {
         session.number += 1
         let age = UInt32(min(max(0, (now() - copy.copiedAt) * 1000), Double(UInt32.max)))
         let timeout = DispatchWorkItem { [weak self, weak session] in
-            self?.server.log("スマホから、コピーの返事がありません")
+            self?.server.log(said("スマホから、コピーの返事がありません"))
             session?.connection.end(.cut("コピーの返事がない")) // つなぎ直したときに、もう一度渡す
         }
         session.waiting = Waiting(number: session.number, version: copy.version,
@@ -231,14 +231,14 @@ public final class CopyExchange {
         let problem: Problem?
         switch result {
         case .taken:
-            server.log("送信しました(\(waiting.length)文字・スマホ・\(waiting.manual ? "手動" : "自動"))")
+            server.log(waiting.manual ? said("送信しました(%d文字・スマホ・手動)", waiting.length) : said("送信しました(%d文字・スマホ・自動)", waiting.length))
             problem = nil
             onSent(waiting.length)
         case .old:
-            server.log("スマホのコピーのほうが新しいので、入りませんでした")
+            server.log(said("スマホのコピーのほうが新しいので、入りませんでした"))
             problem = .phoneIsNewer
         default:
-            server.log("スマホがクリップボードに書けませんでした")
+            server.log(said("スマホがクリップボードに書けませんでした"))
             problem = .phoneFailed
         }
         finish(waiting.version, problem)

@@ -83,11 +83,11 @@ final class Engine {
             self.receiver = receiver
             try receiver.start()
         } catch Certificate.Problem.broken {
-            journal.log("証明書のファイルが壊れているので、受信を始められません")
+            journal.log(said("証明書のファイルが壊れているので、受信を始められません"))
             stop()
             state = .badCertificate
         } catch {
-            journal.log("受信を用意できません: \(type(of: error))")
+            journal.log(said("受信を用意できません: %@", "\(type(of: error))"))
             retryLater(.failed)
         }
     }
@@ -98,10 +98,10 @@ final class Engine {
         do {
             try place.files.remakeCertificate()
         } catch {
-            journal.log("証明書を作り直せません: \(type(of: error))")
+            journal.log(said("証明書を作り直せません: %@", "\(type(of: error))"))
             return false
         }
-        journal.log("証明書を作り直しました")
+        journal.log(said("証明書を作り直しました"))
         start()
         return true
     }

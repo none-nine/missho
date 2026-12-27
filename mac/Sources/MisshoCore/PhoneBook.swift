@@ -23,7 +23,7 @@ final class PhoneBook {
 
     init(file: StoredFile, log: (String) -> Void) {
         list = SavedList(file: file, isValid: { $0.key.count == Wire.keySize && $0.number.count == Wire.phoneNumberSize },
-                         onBroken: { log("登録済みのスマホの記録を読めません。スマホの登録をやり直してください") })
+                         onBroken: { log(said("登録済みのスマホの記録を読めません。スマホの登録をやり直してください")) })
     }
 
     var phones: [RegisteredPhone] {

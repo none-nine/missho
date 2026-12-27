@@ -133,7 +133,7 @@ public final class Receiver {
         server.debug = { journal.debug($0, $1, text: $2) }
         copies.debug = { journal.debug($0, $1) }
         copies.onDenied = { [weak self] denied in
-            journal.log(denied ? "クリップボードの読み取りが許可されていません" : "クリップボードの読み取りが許可されました")
+            journal.log(denied ? said("クリップボードの読み取りが許可されていません") : said("クリップボードの読み取りが許可されました"))
             DispatchQueue.main.async { self?.onClipboardDenied(denied) }
         }
         beacon.log = journal.log
@@ -153,9 +153,9 @@ public final class Receiver {
             if case .ready(let port) = result { self.port = port } else { self.port = nil }
             self.listening = self.port != nil
             switch result {
-            case .ready: journal.log("待ち受けを始めました")
-            case .portInUse: journal.log("待ち受けできません(\(options.port)番は、ほかのプログラムが使用中)")
-            case .failed: journal.log("待ち受けできません")
+            case .ready: journal.log(said("待ち受けを始めました"))
+            case .portInUse: journal.log(said("待ち受けできません(%d番は、ほかのプログラムが使用中)", Int(options.port)))
+            case .failed: journal.log(said("待ち受けできません"))
             }
             self.look()
             DispatchQueue.main.async { self.onListening(result) }
@@ -200,7 +200,7 @@ public final class Receiver {
             sleepGuard.sleep() // すぐつなぎ直してくるのを断る
             beacon.show(on: [])
             journal.debug("sleep", ["cut": server.phoneCount])
-            if server.phoneCount > 0 { journal.log("Macが眠るので、スマホとの接続を切りました") }
+            if server.phoneCount > 0 { journal.log(said("Macが眠るので、スマホとの接続を切りました")) }
             server.cutAll("Macが眠る")
         }
         server.waitUntilClosed(timeout: 1)
@@ -241,7 +241,7 @@ public final class Receiver {
     public func removePhone(_ number: Data, _ done: @escaping (Bool) -> Void) {
         queue.async { [self] in
             let removed = (try? server.removePhone(number)) != nil
-            if removed { journal.log("スマホの登録を解除しました") }
+            if removed { journal.log(said("スマホの登録を解除しました")) }
             tellBook()
             DispatchQueue.main.async { done(removed) }
         }
@@ -278,7 +278,7 @@ public final class Receiver {
         if home.status != status { look() } // 調べ直して変わっていたら、表示と名前の公開もすぐそろえる
         if case .refuse(let kind, let reason) = admission { return .refuse(kind: kind, reason: reason) }
         guard rate.allow(entry.client.number, at: parts.now()) else {
-            return .refuse(kind: "rate", reason: "回数の上限を超えたので拒否しました: \(entry.client)")
+            return .refuse(kind: "rate", reason: said("回数の上限を超えたので拒否しました: %@", "\(entry.client)"))
         }
         return .allow
     }

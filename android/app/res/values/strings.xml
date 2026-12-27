@@ -1,0 +1,175 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 画面に出す文はすべてここ。英語を足すときは、これを values-ja に移し、values を英語にする -->
+<resources>
+    <string name="app_name" translatable="false">Missho:A</string>
+    <string name="service_about">コピーに気づいて、Mac と共有するために使います。画面の中身は読みません。</string>
+
+    <!-- ふだんの画面 -->
+    <string name="menu">メニュー</string>
+    <string name="share">共有</string>
+    <string name="on">オン</string>
+    <string name="off">オフ</string>
+    <string name="connected">接続中</string>
+    <string name="connecting">つないでいます…</string>
+    <string name="searching">Mac を探しています…</string>
+    <string name="off_title">オフにしています</string>
+    <string name="off_note">Mac と共有しません</string>
+    <string name="no_answer">Mac が応答しません</string>
+    <string name="no_answer_note">オフラインか、共有が止まっています\n再開すると自動でつながります</string>
+    <string name="away">Mac が見つかりません</string>
+    <string name="away_note">Mac と同じ Wi-Fi に入ると\n自動でつながります</string>
+    <string name="access">ユーザー補助がオフです</string>
+    <string name="access_note">コピーに気づくために使います\n画面の中身は読みません</string>
+    <string name="no_settings">設定を開けませんでした</string>
+    <string name="no_settings_note">スマホの「設定」アプリを、直接開いてください。</string>
+    <!-- ファイルから入れたアプリは、Android がユーザー補助を止める（制限付き設定）。項目の名前は版で少し違う。
+         15 は「制限付きの権限の許可」。⋮ は、一度断られるまで出ない -->
+    <string name="help">オンにできないときは</string>
+    <string name="help_1">「ユーザー補助」でこのアプリを押し、拒否されたら OK で閉じる</string>
+    <string name="help_2">「アプリ情報」の右上の ⋮ から、「制限付き…」の許可を押す</string>
+    <string name="help_3">もう一度「ユーザー補助」でこのアプリを押し、オンにする</string>
+    <string name="help_info">アプリ情報</string>
+    <string name="open_settings">設定を開く</string>
+    <string name="update_mac">Mac の更新が必要です</string>
+    <string name="update_mac_note">Mac の Missho を\n新しくしてください</string>
+    <string name="update_phone">スマホの更新が必要です</string>
+    <string name="update_phone_note">このスマホの Missho を\n新しくしてください</string>
+    <string name="unverified">Mac を確認できません</string>
+    <string name="unverified_note">登録した Mac と違うか、登録が古くなっています\nQR コードを読み取り直してください</string>
+
+    <!-- クイック設定のタイル（名前の下に出る） -->
+    <string name="tile_on">共有オン</string>
+    <string name="tile_off">共有オフ</string>
+    <string name="tile_unregistered">Mac 未登録</string>
+    <string name="tile_access_off">ユーザー補助オフ</string>
+
+    <!-- 登録 -->
+    <string name="register">Mac を登録します</string>
+    <string name="register_1">Mac の上のバーで、巻物を押す</string>
+    <string name="register_2">「設定…」でスマホを登録</string>
+    <string name="register_3">出てきた QR コードを読み取る</string>
+    <string name="scan">QR コードを読み取る</string>
+    <string name="scan_title">Mac の QR コードを読み取る</string>
+    <string name="cancel">やめる</string>
+    <string name="ok">OK</string>
+    <string name="close">閉じる</string>
+    <string name="registering">登録しています…</string>
+    <string name="registered">%s を\n登録しました</string>
+    <string name="registered_note">Mac にもこのスマホの名前が出ます</string>
+    <string name="registered_next">あとは、ユーザー補助をオンにするだけです</string>
+    <string name="register_done">登録の完了</string>
+    <string name="start">はじめる</string>
+    <string name="next">次へ</string>
+    <string name="link_title">Mac を登録しますか？</string>
+    <string name="link_note">自分の Mac の QR コードを読み取ったときだけ、登録してください。登録した Mac と、コピーした文章を共有します。</string>
+    <string name="link_replace">今の登録（%s）と入れ替わります。</string>
+    <string name="link_yes">登録する</string>
+    <string name="camera_denied">カメラの許可が必要です</string>
+    <string name="camera_denied_note">設定で許可するか、スマホのカメラアプリで QR コードを読み取ってください。</string>
+    <string name="camera_failed">カメラを使えません</string>
+    <string name="camera_failed_note">ほかのアプリがカメラを使っていたら、閉じてもう一度押してください。スマホのカメラアプリでも読み取れます。</string>
+
+    <!-- 登録できなかったとき -->
+    <string name="failed">登録できませんでした</string>
+    <string name="failed_wrong_qr">Missho の QR コードではありません。</string>
+    <string name="failed_used_qr">QR コードの期限が切れたか、使い終わっています。Mac で QR コードを出し直してください。</string>
+    <string name="failed_not_reached">Mac につながりません。Mac と同じネットワークの Wi-Fi にいるか確かめて、もう一度読み取ってください。</string>
+    <string name="failed_unverified">QR コードの Mac か確認できませんでした。Mac で QR コードを出し直してください。</string>
+    <string name="failed_mac_save">Mac が登録を保存できませんでした。もう一度読み取ってください。</string>
+    <string name="failed_key_store">スマホに鍵を保存できませんでした。もう一度読み取ってください。</string>
+    <string name="failed_update_mac">Mac の Missho を新しくしてください。</string>
+    <string name="failed_update_phone">このスマホの Missho を新しくしてください。</string>
+
+    <!-- メニュー -->
+    <string name="menu_access">ユーザー補助</string>
+    <string name="menu_clipboard">クリップボードのアクセス通知</string>
+    <string name="clipboard_title">クリップボードのアクセス通知</string>
+    <string name="clipboard_note">コピーしたテキスト等にアプリがアクセスした際、意図しない読み取りを防ぐために通知する機能です。\n通知が気になる場合はオフにできます。\n\n※オフにすると、どのアプリがアクセスしても、この通知は表示されなくなります。</string>
+    <string name="menu_logging">ログを記録</string>
+    <string name="menu_log">ログを表示</string>
+    <string name="menu_unpair">登録を解除</string>
+    <string name="menu_again">Mac を登録し直す</string>
+    <string name="again_title">Mac を登録し直しますか？</string>
+    <string name="again_note">新しく登録すると、\n今の登録（%s）は解除されます。</string>
+    <string name="again_yes">読み取る</string>
+    <string name="menu_about">アプリについて</string>
+    <string name="unpair_title">%s の\n登録を解除しますか？</string>
+    <string name="unpair_note">もう一度使うには、\nQR コードを読み取り直します。</string>
+    <string name="unpair_yes">解除する</string>
+    <string name="back">戻る</string>
+    <string name="copy_all">すべてコピー</string>
+    <string name="copied">コピーしました</string>
+
+    <!-- アプリについて -->
+    <string name="about_version">バージョン</string>
+    <string name="about_model">機種</string>
+    <string name="about_android" translatable="false">Android</string>
+    <string name="about_note">長押しで選んでコピーできます</string>
+    <string name="license">オープンソースライセンス</string>
+    <string name="license_parts" translatable="false">ZXing 3.5.3\nCopyright 2007 ZXing authors\nApache License 2.0\n\nKotlin Standard Library\nCopyright 2010-2024 JetBrains s.r.o and respective authors and developers\nApache License 2.0</string>
+
+    <!-- ログ -->
+    <string name="log">ログ</string>
+    <string name="log_note">コピーした文章は記録しません</string>
+    <string name="log_note_off">記録はオフです。前の記録だけを表示しています</string>
+    <string name="log_empty">まだ記録がありません</string>
+    <string name="log_date">M月d日（E）</string>
+    <string name="log_date_language">ja</string>
+    <string name="log_length">%s文字</string>
+    <string name="log_times">%s回</string>
+    <string name="log_sent">Mac へ送信</string>
+    <string name="log_received">Mac から受信</string>
+    <string name="log_not_sent">送信しなかった</string>
+    <string name="log_not_taken">受信しなかった</string>
+    <string name="log_connected">接続</string>
+    <string name="log_disconnected">切断</string>
+    <string name="log_no_answer">Mac の応答なし</string>
+    <string name="log_refused">接続できない</string>
+    <string name="log_new_place">新しい接続先を覚えた</string>
+    <string name="log_not_found">Mac が見つからない</string>
+    <string name="log_registered">Mac を登録</string>
+    <string name="log_not_registered">登録できない</string>
+    <string name="log_unregistered">登録を解除</string>
+    <string name="log_share_on">共有をオン</string>
+    <string name="log_share_off">共有をオフ</string>
+    <string name="log_access_on">ユーザー補助がオン</string>
+    <string name="log_access_off">ユーザー補助がオフ</string>
+
+    <!-- 裏メニュー（アプリについてのアイコンを続けて5回押す） -->
+    <string name="secret_title">密書の受け取り方</string>
+    <string name="scroll_normal">標準</string>
+    <string name="scroll_fumble">取りそこねる</string>
+    <string name="scroll_bird">伝書鳩</string>
+    <string name="scroll_smoke">煙の術</string>
+    <string name="scroll_avalanche">密書の山</string>
+
+    <!-- ログに添える理由 -->
+    <string name="why_share_off">共有オフ</string>
+    <string name="why_screen_off">画面オフ</string>
+    <string name="why_locked">ロック</string>
+    <string name="why_unregistered">登録なし</string>
+    <string name="why_no_wifi">Wi-Fi なし</string>
+    <string name="why_elsewhere">別の Wi-Fi</string>
+    <string name="why_lost">Mac と切れた</string>
+    <string name="why_changed">つなぎ直し</string>
+    <string name="why_access_off">ユーザー補助オフ</string>
+    <string name="why_secret">共有しない印つき</string>
+    <string name="why_not_text">文字ではない</string>
+    <string name="why_unreadable">読めなかった</string>
+    <string name="why_expired">有効時間切れ</string>
+    <string name="why_too_large">大きすぎる</string>
+    <string name="why_older">相手のほうが新しい</string>
+    <string name="why_not_written">書き込めなかった</string>
+    <string name="why_update_mac">Mac の更新が必要</string>
+    <string name="why_update_phone">スマホの更新が必要</string>
+    <string name="why_other_mac">違う Mac</string>
+    <string name="why_bad_key">鍵が合わない</string>
+    <string name="why_not_registered">Mac に登録がない</string>
+    <string name="why_used_qr">QR の期限切れ</string>
+    <string name="why_cannot_save">Mac が保存できない</string>
+    <string name="why_wrong_qr">違う QR</string>
+    <string name="why_not_reached">Mac の応答なし</string>
+    <string name="why_key_store">鍵を保存できない</string>
+    <string name="why_by_phone">スマホで解除</string>
+    <string name="why_by_mac">Mac で解除</string>
+</resources>

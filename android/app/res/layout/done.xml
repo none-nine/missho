@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android" android:accessibilityPaneTitle="@string/register_done" android:layout_width="match_parent" android:layout_height="match_parent" android:fillViewport="true">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:clipToPadding="false"
+        android:paddingStart="24dp" android:paddingEnd="24dp" android:paddingTop="8dp" android:paddingBottom="40dp">
+        <!-- 忍者。飛んでくるものが途中で切れないよう、画面の幅いっぱいに置く（メニューのボタンと重なるが、触れるのはボタン） -->
+        <FrameLayout android:id="@+id/frame" android:layout_width="match_parent" android:layout_height="0dp" android:layout_marginStart="-24dp" android:layout_marginEnd="-24dp" android:layout_marginTop="28dp" />
+        <TextView android:id="@+id/title" style="@style/Title" android:layout_marginTop="8dp" android:textSize="28sp" android:textColor="@color/ink" />
+        <TextView android:id="@+id/note" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:gravity="center_horizontal" android:textSize="15sp" android:textColor="@color/ink_soft" />
+        <Space android:layout_width="0dp" android:layout_height="0dp" android:layout_weight="1" android:minHeight="16dp" />
+        <Button android:id="@+id/action" style="@style/Pill.Main" android:layout_marginTop="16dp" />
+    </LinearLayout>
+</ScrollView>

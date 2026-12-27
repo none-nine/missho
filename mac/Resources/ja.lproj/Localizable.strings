@@ -1,0 +1,180 @@
+/* 画面の文。言語を足すときは、このフォルダを写して訳す（en.lproj など）。%@ は文字、%d は数が入る */
+
+/* メニュー */
+"state.connected" = "状態: スマホとつながっています";
+"state.connected.many" = "状態: スマホ%d台とつながっています";
+"state.waiting" = "状態: 受信中（スマホを待っています）";
+"state.away" = "状態: 未登録のネットワークに接続中です";
+"state.unknown" = "状態: ネットワークを確認できません";
+"state.noHome" = "状態: 「信頼するネットワーク」が登録されていません";
+"state.stopped" = "状態: 停止中";
+"state.starting" = "状態: 準備中…";
+"state.failed" = "状態: 受信を開始できません（10秒ごとに再試行）";
+"state.portInUse" = "状態: ポート%dは他のアプリが使用中です";
+"state.badCertificate" = "状態: 証明書のファイルが壊れています";
+"state.unregistered" = "状態: スマホが登録されていません";
+"state.denied" = "状態: クリップボードの読み取りが許可されていません";
+/* macOS の「プライバシーとセキュリティ」→「ほかのアプリからペースト」が開く */
+"menu.openPrivacy" = "システム設定で許可する…";
+"menu.remake" = "証明書を作り直す…";
+"menu.debug" = "⚠️ デバッグ中（コピーした文章の先頭も記録）";
+"menu.lastReceived" = "最後の受信: %@";
+"menu.lastSent" = "最後の送信: %@";
+"menu.none" = "記録なし";
+"menu.last" = "%@（%d文字）";
+"menu.send" = "スマホへ送る";
+"menu.autosend" = "自動で送る";
+"menu.stop" = "停止";
+"menu.start" = "開始";
+"menu.settings" = "設定…";
+"menu.quit" = "Missho:Mを終了";
+
+/* 「送る」がうまくいかなかったとき */
+"send.failed" = "送れませんでした";
+"send.concealed" = "パスワードなど、共有が禁止されている内容です";
+"send.unreadable" = "クリップボードを読み取れません";
+"send.empty" = "クリップボードに文字がありません";
+"send.tooLarge" = "最大サイズを超えています（%dバイト）";
+"send.noPhone" = "スマホとつながっていません";
+"send.noPhone.detail" = "有効時間内につながれば届きます";
+"send.phoneIsNewer" = "スマホのコピーの方が新しいため、上書きしませんでした";
+"send.phoneFailed" = "スマホのクリップボードに書き込めませんでした";
+"send.noAnswer" = "スマホが応答しません";
+
+/* 証明書のファイルが壊れたとき */
+"remake.title" = "証明書を作り直しますか？";
+"remake.detail" = "証明書は、スマホがこのMacを見分けるためのファイルです。\n作り直したら、登録済みのスマホでもQRコードを読み取り直してください。";
+"remake.yes" = "作り直す";
+"remake.failed" = "証明書を作り直せませんでした";
+
+/* 設定 */
+"settings.title" = "Missho:Mの設定";
+"settings.all" = "通常の設定を開く";
+"settings.log" = "ログを開く";
+"settings.about" = "Missho:Mについて";
+"settings.remove" = "登録を解除";
+"settings.range" = "⚠️ %d〜%dの数値を入力してください";
+
+/* 設定: スマホ */
+"settings.phone.add" = "スマホを登録";
+"settings.phone.trustAndAdd" = "ネットワークを信頼してスマホを登録";
+"settings.phone.noNetwork" = "「信頼するネットワーク」が登録されていません";
+"settings.phone.untrusted" = "未登録のネットワークに接続中です";
+"settings.phone.offline" = "ネットワークを確認できません";
+"settings.phone.failed" = "受信を開始できません（10秒ごとに再試行）";
+"settings.phone.portInUse" = "ポート%dは他のアプリが使用中です";
+"settings.phone.badCertificate" = "証明書のファイルが壊れています";
+"settings.phone.stopped" = "受信を停止中です";
+"settings.phone.count" = "登録済み: %d台";
+"settings.phone.list" = "一覧を見る…";
+
+/* 設定: 一般 */
+"settings.general" = "一般";
+"settings.login" = "起動";
+"settings.login.check" = "ログイン時に起動";
+"settings.login.approval" = "システム設定で許可すると、次のログインから起動します";
+"settings.login.open" = "システム設定を開く";
+"settings.login.failed" = "「ログイン時に起動」を変更できませんでした";
+"settings.copy" = "コピー";
+"settings.lifetime" = "有効時間";
+"settings.lifetime.unit" = "分（1〜1440分、0で無制限）";
+"settings.lifetime.detail" = "コピーしてからこの時間を過ぎたものは送りません";
+"settings.protect" = "保護";
+"settings.protect.check" = "重要な編集を保護";
+"settings.protect.detail" = "登録とポート番号の変更時に、本人確認をします";
+"settings.protect.failed" = "本人確認ができませんでした";
+"settings.protect.unsaved" = "「重要な編集を保護」を変更できませんでした";
+/* 本人確認の窓に出る操作の名前。前に「Missho:Mで次の操作を実行しようとしています: 」が付く */
+"settings.protect.phone" = "スマホの登録";
+"settings.protect.phone.remove" = "スマホの登録の解除";
+"settings.protect.network" = "信頼するネットワークの追加";
+"settings.protect.network.remove" = "信頼するネットワークの解除";
+"settings.protect.port" = "ポート番号の変更";
+"settings.protect.certificate" = "証明書の作り直し";
+"settings.protect.off" = "「重要な編集を保護」のオフ";
+"settings.size" = "最大サイズ";
+"settings.size.unit" = "KB（100〜1000KB）";
+"settings.size.about" = "目安：日本語で約%@万文字、英数字で約%@万文字";
+
+/* 設定: ネットワーク */
+"settings.network" = "ネットワーク";
+"settings.network.state" = "状態";
+"settings.network.home" = "信頼するネットワークに接続中です";
+"settings.network.away" = "未登録のネットワークに接続中です";
+"settings.network.unknown" = "ネットワークを確認できません";
+"settings.network.none" = "受信していません";
+"settings.network.stopped" = "受信していません";
+"settings.network.add" = "現在のネットワークを追加";
+"settings.network.list" = "一覧を見る…";
+"settings.port" = "ポート番号";
+"settings.port.unit" = "（1024〜65535）";
+"settings.port.warning" = "変更後にスマホがつながらない場合は、登録し直してください";
+"settings.port.reset" = "初期値（%@）に戻す";
+
+/* ログ */
+"log.title" = "ログ";
+"log.empty" = "まだ記録がありません";
+"log.export" = "書き出す…";
+"log.export.failed" = "書き出せませんでした";
+
+/* 登録済みのスマホの一覧 */
+"phones.title" = "登録済みのスマホ";
+"phones.empty" = "⚠️ スマホが登録されていません";
+"phones.remove" = "「%@」の登録を解除しますか？";
+"phones.remove.detail" = "再登録するまで、このスマホとはコピーを共有できません。";
+"list.added" = "登録日: %@";
+/* 読み上げだけで使う。「Pixel 8a、登録を解除」のように、何のボタンかを先に伝える */
+"list.speech" = "%@、%@";
+
+/* 登録の解除（スマホとネットワークで共通） */
+"remove.yes" = "解除する";
+"remove.failed" = "登録を解除できませんでした";
+
+/* 初めて動かしたときの案内 */
+"welcome.title" = "スマホを登録しますか？";
+"welcome.detail.trust" = "現在のネットワーク（%@）を信頼するネットワークに追加して、スマホを登録します。\n外出先（カフェなど）では「あとで」を選んでください。\n\n設定からも登録できます。";
+"welcome.detail" = "スマホとコピーを共有できるようになります。\n\n設定からも登録できます。";
+"welcome.yes" = "登録する";
+"welcome.no" = "あとで";
+
+/* スマホを登録する窓 */
+"register.title" = "スマホを登録";
+"register.guide" = "スマホをこのMacと同じネットワークにつなぎ、\nMissho:Aかスマホのカメラで読み取ってください。";
+"register.left" = "残り %d:%02d";
+"register.done" = "「%@」を登録しました";
+"register.expired" = "このQRコードは使えなくなりました";
+"register.full" = "これ以上登録できません";
+"register.full.detail" = "使っていないスマホの登録を解除してください。";
+"register.again" = "新しいQRコードを表示";
+
+/* このアプリについて */
+"about.title" = "Missho:Mについて";
+"about.version" = "バージョン";
+"about.model" = "機種";
+"about.system" = "macOS";
+"about.copy" = "すべてコピー";
+
+/* 信頼するネットワークの一覧 */
+"network.title" = "信頼するネットワーク";
+"network.name" = "ネットワーク%d";
+"network.here" = "接続中";
+"network.wifi" = "Wi-Fi・%@";
+"network.wired" = "有線・%@";
+"network.empty" = "⚠️ 登録されていません\n登録するまで、コピーを共有できません";
+
+/* ネットワークの登録と解除 */
+"network.add" = "このネットワークを信頼しますか？";
+"network.add.detail" = "現在のネットワーク（%@）で、スマホとの接続を許可します。\n外出先（カフェなど）では追加しないでください。";
+"network.add.hint" = "名前（自宅など・省略可）";
+"network.add.yes" = "信頼する";
+"network.add.done" = "信頼するネットワークに追加しました";
+"network.add.failed" = "追加できませんでした";
+"network.noRouter" = "ネットワークを確認できないか、途中で切り替わりました。もう一度お試しください。";
+"network.full.detail" = "使っていないネットワークの登録を解除してください。";
+"network.cannotSave" = "ファイルに保存できませんでした";
+"network.remove" = "「%@」の登録を解除しますか？";
+"network.remove.detail" = "再登録するまで、このネットワークではスマホとコピーを共有できません。";
+
+"button.ok" = "OK";
+"button.close" = "閉じる";
+"button.cancel" = "キャンセル";

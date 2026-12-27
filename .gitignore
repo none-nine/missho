@@ -1,0 +1,24 @@
+# macOS
+.DS_Store
+# Python
+__pycache__/
+*.pyc
+# 記録
+*.log
+# スマホのアプリの署名の鍵（リポジトリの外に置く。誤って置いてもコミットしない）
+*.p12
+*.jks
+*.keystore
+# 組み立て結果
+android/**/build/
+mac/.build/
+# 手元だけのもの（開発の記録、作業の道具）
+/docs/
+/handoff/
+/sns/
+/tools/battery_check.py
+/tools/test_all.sh
+/tests/
+/CLAUDE.md
+/.claude/
+/tools/emulator.py

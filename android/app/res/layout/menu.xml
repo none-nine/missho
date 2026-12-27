@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 文字を大きくしていて入りきらないときは、スクロールで見せる -->
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent" android:layout_height="wrap_content" android:background="@drawable/card" android:clipToOutline="true">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:paddingTop="8dp" android:paddingBottom="8dp">
+        <LinearLayout android:id="@+id/access" style="@style/MenuRow">
+            <TextView style="@style/MenuText" android:text="@string/menu_access" />
+            <TextView android:id="@+id/access_state" style="@style/MenuState" />
+            <ImageView style="@style/MenuArrow" />
+        </LinearLayout>
+        <!-- 長いので、入らなければ文字を縮めて1行にする（縮めるには、高さが決まっている必要がある） -->
+        <LinearLayout android:id="@+id/clipboard" style="@style/MenuRow">
+            <TextView style="@style/MenuText" android:layout_height="60dp" android:gravity="center_vertical" android:maxLines="1" android:autoSizeTextType="uniform" android:autoSizeMinTextSize="10dp" android:autoSizeMaxTextSize="17sp" android:autoSizeStepGranularity="0.5sp" android:text="@string/menu_clipboard" />
+            <ImageView style="@style/MenuArrow" />
+        </LinearLayout>
+        <View android:layout_width="match_parent" android:layout_height="1dp" android:layout_marginStart="20dp" android:layout_marginEnd="20dp" android:background="@color/line" />
+        <Switch android:id="@+id/logging" style="@style/MenuRow" android:text="@string/menu_logging" />
+        <TextView android:id="@+id/log" style="@style/MenuRow" android:text="@string/menu_log" />
+        <TextView android:id="@+id/again" style="@style/MenuRow" android:text="@string/menu_again" />
+        <TextView android:id="@+id/about" style="@style/MenuRow" android:text="@string/menu_about" />
+        <View android:id="@+id/unpair_line" android:layout_width="match_parent" android:layout_height="1dp" android:layout_marginStart="20dp" android:layout_marginEnd="20dp" android:background="@color/line" />
+        <TextView android:id="@+id/unpair" style="@style/MenuRow" android:text="@string/menu_unpair" android:textColor="@color/red_text" />
+    </LinearLayout>
+</ScrollView>

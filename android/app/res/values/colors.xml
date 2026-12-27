@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- 状態ごとの背景。黒い忍者が見えるよう、明るくする（カメラの画面だけ暗い） -->
+    <color name="back_connected">#BFD9F5</color>
+    <color name="back_waiting">#D5D6EE</color>
+    <color name="back_away">#CFE6DC</color>
+    <color name="back_off">#DCDDE1</color>
+    <!-- 黄色とオレンジは、ユーザーの操作が要るもの -->
+    <color name="back_access">#F9DDBF</color>
+    <color name="back_attention">#FAEDB4</color>
+    <color name="back_unregistered">#F6DCDC</color>
+    <color name="back_scan">#10182B</color>
+    <!-- 文字など -->
+    <color name="ink">#1A2338</color>
+    <color name="ink_soft">#33466F</color>
+    <color name="ink_note">#55607A</color>
+    <color name="light">#FFFFFF</color>
+    <color name="navy">#1F2D4D</color>
+    <color name="red">#C1272D</color>
+    <color name="red_text">#B0222A</color>
+    <color name="gray">#6F7480</color>
+    <color name="line">#DDE2EC</color>
+</resources>

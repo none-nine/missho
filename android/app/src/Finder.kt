@@ -3,7 +3,6 @@ package io.github.none_nine.missho
 import android.content.Context
 import android.net.nsd.NsdManager
 import android.net.nsd.NsdServiceInfo
-import android.net.wifi.WifiManager
 import android.os.Build
 import android.os.Handler
 import java.net.Inet4Address
@@ -16,7 +15,6 @@ import java.net.InetSocketAddress
  */
 class Finder(context: Context, private val handler: Handler) {
     private val nsd = context.getSystemService(NsdManager::class.java)
-    private val wifi = context.applicationContext.getSystemService(WifiManager::class.java)
     private var search: Search? = null
 
     val searching get() = search != null
@@ -36,14 +34,10 @@ class Finder(context: Context, private val handler: Handler) {
         NsdManager.DiscoveryListener {
         private var services = 0
         private val waiting = ArrayDeque<NsdServiceInfo>()
-        private var resolving: NsdManager.ResolveListener? = null // 古い Android は、同時に1つしか調べられない
-        private var lock: WifiManager.MulticastLock? = null
+        private var resolving: NsdManager.ResolveListener? = null // Android 13 は、同時に1つしか調べられない
         private val timeout = Runnable { finish() }
 
         fun begin() {
-            if (Build.VERSION.SDK_INT < 33) { // 探すための知らせを、Wi-Fi の部品が捨てないようにする
-                lock = wifi.createMulticastLock("missho").apply { setReferenceCounted(false); acquire() }
-            }
             handler.postDelayed(timeout, SEARCH_TIME)
             nsd.discoverServices(TYPE, NsdManager.PROTOCOL_DNS_SD, this)
         }
@@ -53,7 +47,6 @@ class Finder(context: Context, private val handler: Handler) {
             quietly { nsd.stopServiceDiscovery(this) }
             val old = resolving
             if (old != null && Build.VERSION.SDK_INT >= 34) quietly { nsd.stopServiceResolution(old) }
-            lock?.release()
         }
 
         private fun finish() {

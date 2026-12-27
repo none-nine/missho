@@ -285,8 +285,8 @@ class MainActivity : Activity() {
 
     private fun openAppList() = openSettings(Intent(android.provider.Settings.ACTION_MANAGE_APPLICATIONS_SETTINGS))
 
-    /** ファイルから入れたか。そのときだけ、Android（13 から）がユーザー補助を止める */
-    private fun isFromFile() = Build.VERSION.SDK_INT >= 33 && packageManager.getInstallSourceInfo(packageName).packageSource in
+    /** ファイルから入れたか。そのときだけ、Android がユーザー補助を止める */
+    private fun isFromFile() = packageManager.getInstallSourceInfo(packageName).packageSource in
         setOf(PackageInstaller.PACKAGE_SOURCE_LOCAL_FILE, PackageInstaller.PACKAGE_SOURCE_DOWNLOADED_FILE)
 
     /** 止められたときの手順。設定から戻ったときに続きを読めるよう、オンになるまで開いておく */
@@ -308,10 +308,10 @@ class MainActivity : Activity() {
     }
 
     /**
-     * アクセス通知の設定がある端末か（Android 12 から）。値はアプリから読めない。
+     * アクセス通知の設定がある端末か。値はアプリから読めない。
      * 端末が知っている設定なら断られ、知らない名前なら、断られずに null が返る
      */
-    private fun hasClipboardNotice() = Build.VERSION.SDK_INT >= 31 && try {
+    private fun hasClipboardNotice() = try {
         android.provider.Settings.Secure.getString(contentResolver, CLIPBOARD_NOTICE) != null
     } catch (_: SecurityException) {
         true

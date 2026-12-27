@@ -10,7 +10,6 @@ import android.graphics.Color
 import android.graphics.Paint
 import android.graphics.Typeface
 import android.graphics.drawable.ColorDrawable
-import android.os.Build
 import android.util.TypedValue
 import android.view.View
 import android.view.ViewGroup
@@ -26,16 +25,11 @@ import android.widget.TextView
 fun Activity.fullScreen(): FrameLayout {
     val root = FrameLayout(this)
     root.setOnApplyWindowInsetsListener { view, insets ->
-        if (Build.VERSION.SDK_INT >= 30) {
-            val bars = insets.getInsets(WindowInsets.Type.systemBars() or WindowInsets.Type.displayCutout())
-            view.setPadding(bars.left, bars.top, bars.right, bars.bottom)
-        } else {
-            @Suppress("DEPRECATION")
-            view.setPadding(insets.systemWindowInsetLeft, insets.systemWindowInsetTop, insets.systemWindowInsetRight, insets.systemWindowInsetBottom)
-        }
+        val bars = insets.getInsets(WindowInsets.Type.systemBars() or WindowInsets.Type.displayCutout())
+        view.setPadding(bars.left, bars.top, bars.right, bars.bottom)
         insets
     }
-    if (Build.VERSION.SDK_INT >= 30) window.setDecorFitsSystemWindows(false)
+    window.setDecorFitsSystemWindows(false)
     setContentView(root)
     return root
 }
@@ -59,15 +53,8 @@ fun Activity.paint(root: View, color: Int, light: Boolean, fade: Boolean = false
             start()
         })
     }
-    if (Build.VERSION.SDK_INT >= 30) {
-        val dark = WindowInsetsController.APPEARANCE_LIGHT_STATUS_BARS or WindowInsetsController.APPEARANCE_LIGHT_NAVIGATION_BARS
-        window.insetsController?.setSystemBarsAppearance(if (light) dark else 0, dark)
-    } else {
-        @Suppress("DEPRECATION")
-        window.decorView.systemUiVisibility = View.SYSTEM_UI_FLAG_LAYOUT_STABLE or View.SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN or
-            View.SYSTEM_UI_FLAG_LAYOUT_HIDE_NAVIGATION or
-            if (light) View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR or View.SYSTEM_UI_FLAG_LIGHT_NAVIGATION_BAR else 0
-    }
+    val dark = WindowInsetsController.APPEARANCE_LIGHT_STATUS_BARS or WindowInsetsController.APPEARANCE_LIGHT_NAVIGATION_BARS
+    window.insetsController?.setSystemBarsAppearance(if (light) dark else 0, dark)
 }
 
 /** 確認やお知らせの窓。action がなければ、閉じるボタンだけにする */

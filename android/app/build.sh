@@ -34,7 +34,7 @@ mkdir -p "$out/dex" "$out/names"
 javac -nowarn --release 17 -d $out/names $out/names/io/github/none_nine/missho/R.java # 言語ファイルや絵の名札
 bash "$kotlin/bin/kotlinc" -no-jdk -jvm-target 17 -classpath "$platform:$zxing:$out/names" -d $out/classes.jar src/*.kt
 # Kotlin が d8 より新しいので、メタデータ（リフレクション用の情報）の警告が大量に出る。動きには関係しない
-if ! "$tools/d8" --min-api 29 --lib "$platform" --output $out/dex \
+if ! "$tools/d8" --min-api 33 --lib "$platform" --output $out/dex \
     $out/classes.jar $out/names/io/github/none_nine/missho/*.class "$zxing" "$kotlin/lib/kotlin-stdlib.jar" > $out/d8.log 2>&1; then
     cat $out/d8.log; exit 1
 fi

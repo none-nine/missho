@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- 買い替えのとき、設定・登録・ログを新しいスマホへ写さない（Android 12 以降。それより前は allowBackup="false" で止まる）。
+<!-- 買い替えのとき、設定・登録・ログを新しいスマホへ写さない。
      写すと、鍵がないのに登録済みに見え、2台が同じ番号を名乗る。新しいスマホでは登録からやり直す -->
 <data-extraction-rules>
     <cloud-backup>

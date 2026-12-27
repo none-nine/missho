@@ -2,7 +2,7 @@
 <!-- Missho:A。package（アプリの ID）は、公開したら変えない。変えると、使う人が入れ直しと登録のやり直しになる -->
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     package="io.github.none_nine.missho"
-    android:versionCode="1"
+    android:versionCode="2"
     android:versionName="0.9">
     <!-- 37 以上にすると、家の中の通信に ACCESS_LOCAL_NETWORK の許可が要る -->
     <uses-sdk android:minSdkVersion="29" android:targetSdkVersion="35" />

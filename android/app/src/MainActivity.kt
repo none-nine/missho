@@ -280,6 +280,11 @@ class MainActivity : Activity() {
 
     private fun openInfo() = openSettings(Intent(android.provider.Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.fromParts("package", packageName, null)))
 
+    /** Android 13 は、ほかのアプリから「アプリ情報」を直接開くと、右上の ⋮ が出ない。一覧から開いてもらう */
+    private val infoFromList = Build.VERSION.SDK_INT == 33
+
+    private fun openAppList() = openSettings(Intent(android.provider.Settings.ACTION_MANAGE_APPLICATIONS_SETTINGS))
+
     /** ファイルから入れたか。そのときだけ、Android（13 から）がユーザー補助を止める */
     private fun isFromFile() = Build.VERSION.SDK_INT >= 33 && packageManager.getInstallSourceInfo(packageName).packageSource in
         setOf(PackageInstaller.PACKAGE_SOURCE_LOCAL_FILE, PackageInstaller.PACKAGE_SOURCE_DOWNLOADED_FILE)
@@ -292,7 +297,11 @@ class MainActivity : Activity() {
             val screen = resources.displayMetrics
             window!!.setLayout(screen.widthPixels - (48 * screen.density).toInt(), ViewGroup.LayoutParams.WRAP_CONTENT)
             findViewById<View>(R.id.access).setOnClickListener { openAccess() }
-            findViewById<View>(R.id.info).setOnClickListener { openInfo() }
+            findViewById<Button>(R.id.info).run {
+                if (infoFromList) setText(R.string.help_list)
+                setOnClickListener { if (infoFromList) openAppList() else openInfo() }
+            }
+            if (infoFromList) findViewById<TextView>(R.id.step_2).setText(R.string.help_2_list)
             findViewById<View>(R.id.close).setOnClickListener { dismiss() }
             show()
         }

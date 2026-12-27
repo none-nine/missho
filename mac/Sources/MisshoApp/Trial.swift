@@ -107,9 +107,10 @@ struct Trial {
             print("おわり")
         case "press":
             // 同じ名前が2つあるときは「名前 2」で2つ目
-            let words = value.split(separator: " ").map(String.init), number = Int(words.last ?? "") ?? 1
+            let words = value.split(separator: " ").map(String.init), last = words.count > 1 ? Int(words.last!) : nil
+            let number = last ?? 1, name = last == nil ? value : words.dropLast().joined(separator: " ") // 英語の名前には空白がある
             let found = views(window?.contentView).compactMap { $0 as? NSButton }
-                .filter { $0.title == words[0] && $0.isEnabled && !$0.isHiddenOrHasHiddenAncestor }
+                .filter { $0.title == name && $0.isEnabled && !$0.isHiddenOrHasHiddenAncestor }
             guard found.count >= number else { return print("押せない: \(value)") }
             let button = found[number - 1]
             button.performClick(nil)

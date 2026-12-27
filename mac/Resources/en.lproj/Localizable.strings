@@ -52,7 +52,7 @@
 "settings.all" = "Open All Settings";
 "settings.log" = "Open Log";
 "settings.about" = "About Missho:M";
-"settings.remove" = "Unpair";
+"settings.remove" = "Remove";
 "settings.range" = "⚠️ Enter a number from %d to %d";
 
 /* 設定: スマホ */
@@ -121,7 +121,7 @@
 /* 登録済みのスマホの一覧 */
 "phones.title" = "Paired Phones";
 "phones.empty" = "⚠️ No phone paired";
-"phones.remove" = "Unpair \"%@\"?";
+"phones.remove" = "Remove \"%@\"?";
 "phones.remove.detail" = "You can't share copied text with this phone until you pair it again.";
 "list.added" = "Added: %@";
 /* 読み上げだけで使う。「Pixel 8a, Unpair」のように、何のボタンかを先に伝える */

@@ -365,7 +365,7 @@ Copyright (C) 2026 NoneNine
 | What                                                        | Terms                                                                                                                             |
 | ----------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------- |
 | Code and documents                                          | [GNU General Public License v3](LICENSE). If you share a modified version, you must also provide its source under the same terms  |
-| The ninja and scroll artwork                                | [Separate terms](LICENSE-ART.md) (in Japanese). **If you share a modified version, replace the artwork with your own**            |
+| The ninja and scroll artwork                                | [Separate terms](LICENSE-ART.en.md). **If you share a modified version, replace the artwork with your own**            |
 | ZXing (reads QR codes) and the Kotlin standard library      | [Apache License 2.0](android/app/assets/apache-2.0.txt)                                                                           |
 
 There is no warranty.

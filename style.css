@@ -1,0 +1,125 @@
+/* Missho の紹介ページ。外部のフォント・部品・解析は使わない */
+:root { --sky: #bfd9f4; --navy: #1f2d4d; --ink: #1c2233; --soft: #56617a; --line: #d5dfeb; --paper: #fff; --mist: #f3f7fc; color-scheme: light; }
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body { margin: 0; color: var(--ink); background: var(--paper); font: 17px/1.75 system-ui, -apple-system, "Hiragino Sans", "Noto Sans JP", sans-serif; word-break: auto-phrase; overflow-wrap: anywhere; }
+a { color: #1d4f91; text-underline-offset: .2em; }
+a:focus-visible, summary:focus-visible { outline: 3px solid #1d4f91; outline-offset: 3px; border-radius: 6px; }
+p, dd { text-wrap: pretty; }
+.nb { white-space: nowrap; }
+h1, h2, h3, p, ol, ul, dl, dd, figure { margin: 0; }
+h1, h2, h3 { color: var(--navy); line-height: 1.35; text-wrap: balance; }
+h2 { font-size: clamp(1.5rem, 1.2rem + 1.4vw, 2.1rem); }
+h3 { font-size: 1.12rem; }
+.wrap { width: min(100% - 40px, 1040px); margin-inline: auto; }
+
+/* 上の帯と、最初の画面 */
+.sky { background: var(--sky); }
+.top { display: flex; align-items: center; gap: 12px; padding-block: 18px; }
+.top img { width: 48px; height: 48px; border-radius: 12px; display: block; }
+.top b { color: var(--navy); font-size: 1.6rem; line-height: 1.2; }
+.top b span { font-size: .9em; margin-left: .08em; }
+.top a { margin-left: auto; color: var(--navy); font-weight: 600; padding: 8px 0; }
+.hero { text-align: center; padding-block: 28px 72px; }
+.hero h1 { font-size: clamp(2.3rem, 9vw, 4.4rem); font-weight: 800; letter-spacing: -.01em; }
+.hero .lead { margin: 10px auto 0; font-size: clamp(1.15rem, 4.4vw, 1.7rem); font-weight: 700; color: var(--navy); text-wrap: balance; }
+
+/* 忍者が、両方向に文章を運ぶ場面。画面の中は、今やっている「コピー」か「貼り付け」の1つだけ */
+.scene { display: grid; grid-template-columns: minmax(0, 290fr) minmax(0, 260fr) minmax(0, 330fr); max-width: 880px; align-items: stretch; gap: 0; margin: 34px auto 26px; }
+.device { background: var(--paper); border: 6px solid var(--navy); display: grid; grid-template-rows: 30px 1fr; gap: 10px; padding: 10px 14px 14px; }
+.device > b { color: var(--navy); font-size: 1rem; display: flex; align-items: center; justify-content: center; gap: 6px; }
+.device > b svg { flex: none; }
+.droid { border-radius: 30px; }
+.mac { border-radius: 16px; }
+.mac > b { background: radial-gradient(circle at 5px 50%, #c3cddb 5px, #0000 5.5px), radial-gradient(circle at 23px 50%, #c3cddb 5px, #0000 5.5px), radial-gradient(circle at 41px 50%, #c3cddb 5px, #0000 5.5px); }
+.slot { display: grid; border-radius: 14px; background: var(--mist); }
+.slot p { grid-area: 1 / 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; border-radius: 14px; background: #ffdf7e; padding: 14px; line-height: 1.5; text-wrap: balance; }
+.slot i { font-style: normal; font-size: .95rem; font-weight: 700; border-radius: 99px; padding: 3px 18px; background: var(--navy); color: #fff; }
+.slot span { font-size: 1.1rem; font-weight: 700; color: var(--navy); }
+.about { margin: 0 auto 44px; font-size: clamp(1rem, 3.9vw, 1.2rem); font-weight: 600; color: var(--navy); text-wrap: balance; }
+.way { display: flex; align-items: center; justify-content: center; }
+.device { position: relative; z-index: 1; } /* 巻物は、画面の後ろから出て、後ろへ入る */
+.ninja { display: block; width: 100%; height: auto; overflow: visible; }
+
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+
+.both { width: fit-content; margin: 20px auto 0; padding: 10px 26px; border-radius: 14px; background: #ffdf7e; font-size: 1.08rem; font-weight: 700; color: var(--navy); text-wrap: balance; }
+.get { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 14px; }
+.btn { flex: 0 1 300px; display: block; padding: 14px 22px; border-radius: 16px; background: var(--navy); color: #fff; text-decoration: none; line-height: 1.45; }
+.btn:hover { background: #2c4070; }
+.btn b { display: flex; align-items: center; justify-content: center; gap: 8px; font-size: 1.1rem; }
+.btn svg { flex: none; }
+.btn small { font-size: .85rem; color: #dbe7f6; }
+.hint { margin-top: 16px; font-size: .92rem; color: var(--navy); }
+
+section { padding-block: 68px; }
+section > .wrap > h2 + * { margin-top: 28px; }
+
+/* できること */
+.points { display: grid; grid-template-columns: repeat(2, 1fr); gap: 26px 48px; }
+.points > div { border-top: 2px solid var(--navy); padding-top: 14px; }
+.points p { margin-top: 6px; color: var(--soft); }
+
+/* 守り */
+.guard { display: flex; align-items: center; gap: 22px; }
+.guard img { width: 132px; height: auto; flex: none; margin-left: -14px; }
+.guard p { margin-top: 8px; color: var(--navy); }
+.safe { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 26px; }
+.safe > div { background: var(--paper); border-radius: 16px; padding: 20px 22px 22px; }
+.safe p { margin-top: 8px; color: var(--soft); font-size: .96rem; }
+.more { margin-top: 22px; }
+.more a { color: var(--navy); font-weight: 600; }
+
+/* 始め方 */
+.mist { background: var(--mist); }
+.start { display: grid; grid-template-columns: 1fr 250px; gap: 56px; align-items: center; }
+.steps { list-style: none; padding: 0; counter-reset: n; display: grid; gap: 26px; }
+.steps li { counter-increment: n; position: relative; padding-left: 58px; }
+.steps li::before { content: counter(n); position: absolute; left: 0; top: 0; width: 38px; height: 38px; border-radius: 50%; background: var(--navy); color: #fff; font-weight: 700; display: grid; place-items: center; }
+.steps p { margin-top: 4px; color: var(--soft); }
+.steps a, .more a { display: inline-block; padding-block: 8px; }
+.phone { display: block; width: 100%; height: auto; border-radius: 26px; border: 6px solid var(--navy); }
+
+/* 入れる前に */
+.know { display: grid; gap: 22px; max-width: 46em; }
+.know dt { font-weight: 700; color: var(--navy); }
+.know dt > [aria-hidden] { display: inline-block; width: 1.75em; font-size: 1.15em; }
+.know dd { color: var(--soft); margin-top: 2px; }
+
+footer { background: var(--navy); color: #dbe7f6; padding-block: 36px; font-size: .92rem; }
+footer .wrap { display: flex; flex-wrap: wrap; gap: 10px 28px; align-items: center; }
+footer a { color: #fff; padding-block: 10px; }
+footer a:focus-visible { outline-color: #fff; }
+footer p { flex-basis: 100%; }
+footer small { font-size: .85em; opacity: .85; }
+
+@media (max-width: 919px) { .safe { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 760px) {
+  body { font-size: 16px; }
+  .top img { width: 40px; height: 40px; border-radius: 10px; }
+  .top b { font-size: 1.15rem; }
+  .hero { padding-block: 12px 52px; }
+  /* 画面を上に2つ並べ、忍者は下。巻物は上から来て、上へ飛ぶ */
+  .scene { grid-template-columns: 1fr 1fr; gap: 10px; margin-block: 22px 26px; }
+  .device { grid-template-rows: 22px 118px; gap: 6px; padding: 6px 8px 8px; border-width: 5px; }
+  .droid { border-radius: 24px; }
+  .device > b { font-size: .92rem; gap: 3px; }
+  .device > b svg { width: 24px; height: auto; }
+  .mac > b { background: none; }
+  .slot p { padding: 8px; gap: 8px; }
+  .slot i { font-size: .85rem; }
+  .slot span { font-size: .95rem; }
+  .guard { gap: 10px; }
+  .guard img { width: 92px; }
+  .safe { grid-template-columns: 1fr; gap: 12px; }
+  .way { grid-row: 2; grid-column: 1 / -1; }
+  .ninja { width: 160px; margin-bottom: -16px; }
+  .points, .start { grid-template-columns: 1fr; }
+  .start { gap: 40px; }
+  .phone { width: 220px; margin-inline: auto; }
+  .btn { flex-basis: 100%; }
+  .both { padding: 10px 16px; font-size: 1rem; }
+    section { padding-block: 52px; }
+}
+@media (max-width: 359px) { .btn { padding-inline: 10px; } .btn b { font-size: 1rem; gap: 4px; } }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
